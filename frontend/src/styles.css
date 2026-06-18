@@ -1,0 +1,361 @@
+@import 'tailwindcss';
+
+/* ============================================
+   IDENTIDADE CLÍNICA DR. DANIEL DORTA
+   Verde escuro + dourado — Manual de Marca 2025
+   ============================================ */
+
+@layer base {
+  :root {
+    /* === FUNDOS - VERDE ESCURO DA MARCA === */
+    --background: 152 44% 18%; /* #1A4530 - área principal, verde profundo */
+    --background-elevated: 152 42% 22%; /* #1F5439 - superfícies elevadas */
+    --foreground: 40 47% 92%; /* #F5EEE0 - texto creme */
+
+    --card: 152 40% 23%; /* #245538 - fundo de cards (verde marca) */
+    --card-elevated: 152 38% 28%; /* #2C6647 - hover de cards */
+    --card-foreground: 40 47% 92%; /* creme */
+
+    --popover: 152 42% 20%; /* #1D4E35 */
+    --popover-foreground: 40 47% 92%;
+
+    /* === PRIMÁRIA - DOURADO DA MARCA === */
+    --primary: 35 44% 61%; /* #C7A573 - dourado */
+    --primary-hover: 35 48% 67%; /* dourado claro */
+    --primary-muted: 35 38% 52%; /* dourado fosco */
+    --primary-glow: 35 50% 70%;
+    --primary-foreground: 152 44% 15%; /* verde escuro sobre dourado */
+
+    /* === SECUNDÁRIA - BEGE === */
+    --secondary: 35 44% 80%; /* #E2D1B7 - bege */
+    --secondary-hover: 35 46% 85%;
+    --secondary-muted: 35 30% 68%;
+    --secondary-glow: 35 46% 85%;
+    --secondary-foreground: 152 44% 18%;
+
+    /* === ACENTO - DOURADO MAIS QUENTE === */
+    --accent: 35 40% 55%; /* dourado/cobre suave */
+    --accent-hover: 35 44% 61%;
+    --accent-muted: 35 32% 48%;
+    --accent-glow: 35 46% 66%;
+    --accent-foreground: 40 47% 92%;
+
+    /* === NEUTROS === */
+    --muted: 152 30% 26%; /* verde acinzentado */
+    --muted-foreground: 40 20% 72%; /* creme suave */
+    --foreground-muted: 40 30% 82%;
+    --foreground-subtle: 40 15% 60%;
+
+    /* === ESTADOS (tons sóbrios harmonizados) === */
+    --success: 145 50% 45%; /* verde de sucesso (não neon) */
+    --success-muted: 145 40% 38%;
+    --success-glow: 145 45% 52%;
+    --success-foreground: 40 47% 95%;
+
+    --warning: 38 70% 55%; /* âmbar/dourado de aviso */
+    --warning-muted: 38 60% 46%;
+    --warning-glow: 38 72% 62%;
+    --warning-foreground: 152 44% 15%;
+
+    --destructive: 5 60% 48%; /* terracota sóbrio em vez de vermelho neon */
+    --destructive-muted: 5 50% 40%;
+    --destructive-glow: 5 60% 56%;
+    --destructive-foreground: 40 47% 95%;
+
+    /* === BORDAS & INPUTS === */
+    --border: 152 30% 30%; /* borda verde discreta */
+    --border-hover: 35 40% 50%; /* hover puxa dourado */
+    --border-glow: 35 44% 45%;
+    --input: 152 38% 21%;
+    --ring: 35 44% 61%; /* foco dourado */
+
+    /* === SIDEBAR - VERDE MAIS ESCURO === */
+    --sidebar: 152 48% 12%; /* #0F3322 - verde quase preto */
+    --sidebar-foreground: 40 40% 88%; /* creme */
+    --sidebar-primary: 35 44% 61%; /* dourado */
+    --sidebar-primary-foreground: 152 44% 12%;
+    --sidebar-accent: 152 40% 18%; /* item ativo */
+    --sidebar-accent-foreground: 40 47% 95%;
+    --sidebar-border: 152 35% 16%;
+    --sidebar-ring: 35 44% 61%;
+
+    /* === CORES DE GRÁFICO (paleta da marca) === */
+    --chart-1: 35 44% 61%; /* dourado */
+    --chart-2: 152 40% 45%; /* verde médio */
+    --chart-3: 35 44% 80%; /* bege */
+    --chart-4: 145 45% 50%; /* verde sucesso */
+    --chart-5: 38 60% 58%; /* âmbar */
+
+    /* === BORDER RADIUS === */
+    --radius: 0.75rem; /* 12px */
+
+    /* === TRANSITIONS === */
+    --duration-fast: 150ms;
+    --duration-normal: 200ms;
+    --duration-slow: 300ms;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    font-family:
+      'Inter',
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* ============================================
+   UTILITY CLASSES FOR NEON EFFECTS
+   ============================================ */
+
+@layer utilities {
+  /* Grid background for login */
+  .bg-grid {
+    background-size: 40px 40px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  }
+
+  /* Realce sutil dourado (substitui o glow neon) */
+  .glow-primary {
+    box-shadow:
+      0 2px 12px hsla(35, 44%, 45%, 0.25),
+      0 1px 3px hsla(152, 44%, 8%, 0.3);
+  }
+
+  .glow-secondary {
+    box-shadow: 0 2px 12px hsla(35, 44%, 60%, 0.2);
+  }
+
+  .glow-accent {
+    box-shadow: 0 2px 12px hsla(35, 40%, 50%, 0.2);
+  }
+
+  .glow-ambient {
+    box-shadow: 0 1px 8px hsla(152, 44%, 8%, 0.25);
+  }
+
+  /* Texto: sem brilho neon, só cor sólida da marca */
+  .text-glow-primary {
+    text-shadow: none;
+  }
+
+  .text-glow-secondary {
+    text-shadow: none;
+  }
+
+  /* Texto em degradê dourado (sóbrio) */
+  .gradient-text-neon {
+    background: linear-gradient(
+      135deg,
+      hsl(35, 44%, 61%) 0%,
+      hsl(35, 48%, 70%) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Ícone ativo: leve realce dourado */
+  .icon-glow {
+    filter: drop-shadow(0 1px 3px hsla(35, 44%, 45%, 0.4));
+  }
+
+  /* Foco: anel dourado discreto */
+  .focus-glow:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px hsl(var(--background)),
+      0 0 0 3px hsl(var(--primary));
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+/* Auth page gradient animation */
+@keyframes gradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Subtle pulse glow */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Floating animation */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Shimmer effect for skeletons */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Subtle border glow pulse */
+@keyframes border-glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 10px hsla(185, 100%, 50%, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px hsla(185, 100%, 50%, 0.4);
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient 3s ease infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 0%,
+    hsl(var(--muted) / 0.5) 50%,
+    hsl(var(--muted)) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.animate-border-glow {
+  animation: border-glow-pulse 2s ease-in-out infinite;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
+.delay-1000 {
+  animation-delay: 1s;
+}
+
+/* ============================================
+   SCROLLBAR STYLING (Optional but nice)
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--border-hover));
+}
+
+@theme inline {
+  --animate-gradient: gradient 8s linear infinite;
+  @keyframes gradient {
+    to {
+      background-position: var(--bg-size, 300%) 0;
+    }
+  }
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite
+    alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+    15%,
+    35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+    65%,
+    85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+    100% {
+      transform: translateZ(0) rotate(360deg);
+    }
+  }
+  --animate-meteor: meteor 5s linear infinite;
+  @keyframes meteor {
+    0% {
+      transform: rotate(var(--angle)) translateX(0);
+      opacity: 1;
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: rotate(var(--angle)) translateX(-500px);
+      opacity: 0;
+    }
+  }
+}
