@@ -87,7 +87,7 @@ export function RecentUsersSection({
       <div className="flex items-center gap-3 border-b border-border/60 px-4 py-2">
         <div
           role="tablist"
-          aria-label="Recent users"
+          aria-label="Pacientes recentes"
           className="relative flex flex-1 rounded-lg bg-foreground/5 p-1"
         >
           {/* sliding pill */}
@@ -100,8 +100,8 @@ export function RecentUsersSection({
           />
           {(
             [
-              { value: 'recent', label: 'Recent users', icon: UsersIcon },
-              { value: 'last-synced', label: 'Last synced', icon: RefreshCw },
+              { value: 'recent', label: 'Pacientes recentes', icon: UsersIcon },
+              { value: 'last-synced', label: 'Última sincronização', icon: RefreshCw },
             ] as const
           ).map(({ value, label, icon: Icon }) => {
             const active = tab === value;
@@ -148,10 +148,10 @@ export function RecentUsersSection({
                   const userName =
                     user.first_name || user.last_name
                       ? `${user.first_name || ''} ${user.last_name || ''}`.trim()
-                      : user.email || 'Unknown User';
+                      : user.email || 'Paciente desconhecido';
                   const date = new Date(user.created_at);
                   const formattedDate = isNaN(date.getTime())
-                    ? 'Invalid date'
+                    ? 'Data inválida'
                     : format(date, 'MMM d, yyyy');
                   return (
                     <div
@@ -174,10 +174,10 @@ export function RecentUsersSection({
                           {userName}
                         </p>
                         <p className="truncate text-xs text-muted-foreground">
-                          {user.email || user.external_user_id || 'No email'}
+                          {user.email || user.external_user_id || 'Sem e-mail'}
                         </p>
                         <p className="mt-0.5 text-[11px] text-muted-foreground/70">
-                          Joined {formattedDate}
+                          Cadastrado em {formattedDate}
                         </p>
                       </div>
                       <div className="flex shrink-0 items-center gap-1.5">
@@ -190,7 +190,7 @@ export function RecentUsersSection({
                           )}
                         />
                         <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                          {user.has_active_connection ? 'Active' : 'Inactive'}
+                          {user.has_active_connection ? 'Ativo' : 'Inativo'}
                         </span>
                       </div>
                     </div>
@@ -198,7 +198,7 @@ export function RecentUsersSection({
                 })}
               </div>
             ) : (
-              <EmptyState icon={UsersIcon} message="No users found" />
+              <EmptyState icon={UsersIcon} message="Nenhum paciente encontrado" />
             )}
           </div>
         )}
@@ -217,14 +217,14 @@ export function RecentUsersSection({
                   const userName =
                     user.first_name || user.last_name
                       ? `${user.first_name || ''} ${user.last_name || ''}`.trim()
-                      : user.email || 'Unknown User';
+                      : user.email || 'Paciente desconhecido';
                   const syncedAt = user.last_synced_at;
                   const provider = user.last_synced_provider;
                   const relativeTime = syncedAt
                     ? formatDistanceToNow(new Date(syncedAt), {
                         addSuffix: true,
                       })
-                    : 'Never';
+                    : 'Nunca';
                   return (
                     <div
                       key={user.id}
@@ -246,7 +246,7 @@ export function RecentUsersSection({
                           {userName}
                         </p>
                         <p className="truncate text-xs text-muted-foreground">
-                          {user.email || user.external_user_id || 'No email'}
+                          {user.email || user.external_user_id || 'Sem e-mail'}
                         </p>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
@@ -277,7 +277,7 @@ export function RecentUsersSection({
                 })}
               </div>
             ) : (
-              <EmptyState icon={RefreshCw} message="No synced users yet" />
+              <EmptyState icon={RefreshCw} message="Nenhum paciente sincronizado ainda" />
             )}
           </div>
         )}

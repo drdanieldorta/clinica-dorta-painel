@@ -41,9 +41,9 @@ export function SecuritySettings() {
   return (
     <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
       <div className="px-6 py-4 border-b border-border/60">
-        <h3 className="text-sm font-medium text-foreground">Security</h3>
+        <h3 className="text-sm font-medium text-foreground">Segurança</h3>
         <p className="text-xs text-muted-foreground mt-1">
-          Update your password to keep your developer account secure.
+          Atualize sua senha para manter sua conta de desenvolvedor segura.
         </p>
       </div>
 
@@ -53,7 +53,7 @@ export function SecuritySettings() {
             htmlFor="current_password"
             className="text-xs text-foreground/90"
           >
-            Current Password
+            Senha atual
           </Label>
           <div className="relative group">
             <Input
@@ -70,8 +70,8 @@ export function SecuritySettings() {
               className="absolute inset-y-0 right-3 flex items-center text-muted-foreground hover:text-foreground/90 transition-colors"
               aria-label={
                 showCurrentPassword
-                  ? 'Hide current password'
-                  : 'Show current password'
+                  ? 'Ocultar senha atual'
+                  : 'Mostrar senha atual'
               }
             >
               {showCurrentPassword ? (
@@ -90,7 +90,7 @@ export function SecuritySettings() {
 
         <div className="space-y-1.5">
           <Label htmlFor="new_password" className="text-xs text-foreground/90">
-            New Password
+            Nova senha
           </Label>
           <div className="relative group">
             <Input
@@ -98,7 +98,7 @@ export function SecuritySettings() {
               type={showNewPassword ? 'text' : 'password'}
               {...form.register('new_password')}
               className="bg-card/40 border-border/60 pr-10"
-              placeholder="At least 8 characters"
+              placeholder="Pelo menos 8 caracteres"
               autoComplete="new-password"
             />
             <button
@@ -106,7 +106,7 @@ export function SecuritySettings() {
               onClick={() => setShowNewPassword(!showNewPassword)}
               className="absolute inset-y-0 right-3 flex items-center text-muted-foreground hover:text-foreground/90 transition-colors"
               aria-label={
-                showNewPassword ? 'Hide new password' : 'Show new password'
+                showNewPassword ? 'Ocultar nova senha' : 'Mostrar nova senha'
               }
             >
               {showNewPassword ? (
@@ -128,7 +128,7 @@ export function SecuritySettings() {
             htmlFor="confirm_password"
             className="text-xs text-foreground/90"
           >
-            Confirm New Password
+            Confirmar nova senha
           </Label>
           <div className="relative group">
             <Input
@@ -136,7 +136,7 @@ export function SecuritySettings() {
               type={showConfirmPassword ? 'text' : 'password'}
               {...form.register('confirm_password')}
               className="bg-card/40 border-border/60 pr-10"
-              placeholder="Confirm your password"
+              placeholder="Confirme sua senha"
               autoComplete="new-password"
             />
             <button
@@ -145,8 +145,8 @@ export function SecuritySettings() {
               className="absolute inset-y-0 right-3 flex items-center text-muted-foreground hover:text-foreground/90 transition-colors"
               aria-label={
                 showConfirmPassword
-                  ? 'Hide confirm password'
-                  : 'Show confirm password'
+                  ? 'Ocultar confirmação de senha'
+                  : 'Mostrar confirmação de senha'
               }
             >
               {showConfirmPassword ? (
@@ -172,10 +172,10 @@ export function SecuritySettings() {
             {isChangePasswordPending ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Updating...
+                Atualizando...
               </>
             ) : (
-              'Update Password'
+              'Atualizar senha'
             )}
           </Button>
         </div>

@@ -113,7 +113,7 @@ export function WebhookForm({
     <form onSubmit={handleFormSubmit} className="space-y-4">
       <div className="space-y-1.5">
         <Label htmlFor="webhook-url" className="text-foreground/90">
-          Endpoint URL
+          URL do endpoint
         </Label>
         <Input
           id="webhook-url"
@@ -127,20 +127,22 @@ export function WebhookForm({
             {form.formState.errors.url.message}
           </p>
         )}
-        <p className="text-[10px] text-muted-foreground/70">Must use HTTPS.</p>
+        <p className="text-[10px] text-muted-foreground/70">
+          Deve usar HTTPS.
+        </p>
       </div>
 
       <div className="space-y-1.5">
         <Label htmlFor="webhook-description" className="text-foreground/90">
-          Description{' '}
+          Descrição{' '}
           <span className="text-muted-foreground/70 font-normal">
-            (optional)
+            (opcional)
           </span>
         </Label>
         <Input
           id="webhook-description"
           type="text"
-          placeholder="Production ingestion pipeline"
+          placeholder="Pipeline de ingestão de produção"
           maxLength={500}
           {...form.register('description')}
           className="bg-muted border-border"
@@ -154,15 +156,15 @@ export function WebhookForm({
 
       <div className="space-y-1.5">
         <Label htmlFor="webhook-user-id" className="text-foreground/90">
-          User filter{' '}
+          Filtro por paciente{' '}
           <span className="text-muted-foreground/70 font-normal">
-            (optional)
+            (opcional)
           </span>
         </Label>
         <Input
           id="webhook-user-id"
           type="text"
-          placeholder="UUID - leave empty to receive events for all users"
+          placeholder="UUID - deixe vazio para receber eventos de todos os pacientes"
           {...form.register('user_id')}
           className="bg-muted border-border font-mono text-xs"
         />
@@ -175,19 +177,19 @@ export function WebhookForm({
 
       <div className="space-y-1.5">
         <Label className="text-foreground/90">
-          Event types{' '}
+          Tipos de evento{' '}
           <span className="text-muted-foreground/70 font-normal">
-            (leave none selected to receive all)
+            (não selecione nenhum para receber todos)
           </span>
         </Label>
         {eventTypes.isLoading ? (
           <div className="flex items-center gap-2 text-xs text-muted-foreground py-2">
             <Loader2 className="h-3 w-3 animate-spin" />
-            Loading event types...
+            Carregando tipos de evento...
           </div>
         ) : eventTypes.error ? (
           <p className="text-xs text-[hsl(var(--destructive-muted))]">
-            Failed to load event types.
+            Falha ao carregar os tipos de evento.
           </p>
         ) : (
           <Controller
@@ -264,7 +266,7 @@ export function WebhookForm({
                 <div className="space-y-2">
                   <Input
                     type="text"
-                    placeholder="Filter event types..."
+                    placeholder="Filtrar tipos de evento..."
                     value={eventFilter}
                     onChange={(e) => setEventFilter(e.target.value)}
                     className="bg-muted border-border h-8 text-xs"
@@ -309,8 +311,8 @@ export function WebhookForm({
                                 className="text-muted-foreground hover:text-foreground/90 focus:outline-none flex-shrink-0"
                                 title={
                                   isExpanded
-                                    ? 'Collapse'
-                                    : 'Expand specific events'
+                                    ? 'Recolher'
+                                    : 'Expandir eventos específicos'
                                 }
                               >
                                 {isExpanded ? (
@@ -323,7 +325,7 @@ export function WebhookForm({
                               {/* Group catch-all badge */}
                               <EventBadge
                                 name={t.name}
-                                description={`${t.description}\n\nCatch-all: fires for every specific metric in this group. Select individual metrics below for finer control.`}
+                                description={`${t.description}\n\nGenérico: dispara para cada métrica específica deste grupo. Selecione métricas individuais abaixo para controle mais fino.`}
                                 isOn={selected.has(t.name)}
                                 onToggle={() => toggle(t.name)}
                               />
@@ -337,20 +339,20 @@ export function WebhookForm({
                                 className="text-[10px] text-muted-foreground hover:text-foreground/90 focus:outline-none flex-shrink-0"
                                 title={
                                   allChildrenOn
-                                    ? 'Deselect all specific events'
-                                    : 'Select all specific events'
+                                    ? 'Desmarcar todos os eventos específicos'
+                                    : 'Selecionar todos os eventos específicos'
                                 }
                               >
                                 {allChildrenOn ? (
                                   <span className="text-foreground/90">
-                                    − all specific
+                                    − todos específicos
                                   </span>
                                 ) : someChildrenOn ? (
                                   <span>
-                                    {selectedCount}/{children.length} specific
+                                    {selectedCount}/{children.length} específicos
                                   </span>
                                 ) : (
-                                  '+ all specific'
+                                  '+ todos específicos'
                                 )}
                               </button>
                             </div>
@@ -373,14 +375,14 @@ export function WebhookForm({
                       })
                     ) : (
                       <p className="text-xs text-muted-foreground/70 px-1 py-2">
-                        No matching event types.
+                        Nenhum tipo de evento correspondente.
                       </p>
                     )}
                   </div>
                   {selected.size > 0 && (
                     <p className="text-[10px] text-muted-foreground/70">
-                      {selected.size} event type{selected.size !== 1 ? 's' : ''}{' '}
-                      selected
+                      {selected.size} tipo{selected.size !== 1 ? 's' : ''} de
+                      evento selecionado{selected.size !== 1 ? 's' : ''}
                     </p>
                   )}
                 </div>
@@ -393,14 +395,14 @@ export function WebhookForm({
       <div className="flex justify-end gap-3 pt-2">
         {onCancel && (
           <Button type="button" variant="outline" onClick={onCancel}>
-            Cancel
+            Cancelar
           </Button>
         )}
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              Saving...
+              Salvando...
             </>
           ) : (
             submitLabel

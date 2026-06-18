@@ -66,10 +66,10 @@ export function ProvidersTab() {
     return (
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-12 text-center">
         <p className="text-muted-foreground mb-4">
-          Failed to load OAuth providers
+          Falha ao carregar os provedores OAuth
         </p>
         <Button variant="outline" onClick={() => refetch()}>
-          Retry
+          Tentar novamente
         </Button>
       </div>
     );
@@ -78,7 +78,7 @@ export function ProvidersTab() {
   if (!providers || providers.length === 0) {
     return (
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-12 text-center">
-        <p className="text-muted-foreground">No OAuth providers available</p>
+        <p className="text-muted-foreground">Nenhum provedor OAuth disponível</p>
       </div>
     );
   }
@@ -86,19 +86,19 @@ export function ProvidersTab() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-medium text-foreground">OAuth Providers</h2>
+        <h2 className="text-xl font-medium text-foreground">Provedores OAuth</h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Configure which OAuth providers are available to your end users
+          Configure quais provedores OAuth ficam disponíveis para seus pacientes
         </p>
       </div>
 
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
         <div className="px-6 py-4 border-b border-border/60">
           <h3 className="text-sm font-medium text-foreground">
-            Available Providers
+            Provedores disponíveis
           </h3>
           <p className="text-xs text-muted-foreground mt-1">
-            Enable or disable OAuth providers for your application
+            Ative ou desative os provedores OAuth para sua aplicação
           </p>
         </div>
 
@@ -118,17 +118,17 @@ export function ProvidersTab() {
 
       {hasChanges && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-4 rounded-lg border border-border bg-card px-6 py-3 shadow-lg shadow-black/50">
-          <p className="text-sm text-foreground/90">You have unsaved changes</p>
+          <p className="text-sm text-foreground/90">Você tem alterações não salvas</p>
           <Button onClick={handleSave} disabled={updateMutation.isPending}>
             {updateMutation.isPending ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Saving...
+                Salvando...
               </>
             ) : (
               <>
                 <CheckCircle2 className="h-4 w-4" />
-                Save Changes
+                Salvar alterações
               </>
             )}
           </Button>

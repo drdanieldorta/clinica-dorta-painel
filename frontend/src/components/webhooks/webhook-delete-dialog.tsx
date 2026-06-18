@@ -28,10 +28,10 @@ export function WebhookDeleteDialog({
     <Dialog open={!!endpointId} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Delete webhook?</DialogTitle>
+          <DialogTitle>Excluir webhook?</DialogTitle>
           <DialogDescription>
-            Future events will no longer be delivered to this endpoint. This
-            cannot be undone.
+            Eventos futuros não serão mais entregues a este endpoint. Esta ação
+            não pode ser desfeita.
           </DialogDescription>
         </DialogHeader>
         {url && (
@@ -44,7 +44,7 @@ export function WebhookDeleteDialog({
         )}
         <DialogFooter className="gap-3">
           <Button variant="outline" onClick={onClose}>
-            Cancel
+            Cancelar
           </Button>
           <Button
             variant="destructive"
@@ -59,7 +59,7 @@ export function WebhookDeleteDialog({
               });
             }}
           >
-            {remove.isPending ? 'Deleting...' : 'Delete webhook'}
+            {remove.isPending ? 'Excluindo...' : 'Excluir webhook'}
           </Button>
         </DialogFooter>
       </DialogContent>

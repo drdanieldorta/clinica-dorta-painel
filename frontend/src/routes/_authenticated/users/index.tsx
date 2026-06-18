@@ -55,19 +55,19 @@ function UsersPage() {
 
     if (formData.external_user_id && formData.external_user_id.length > 255) {
       errors.external_user_id =
-        'External User ID must be 255 characters or less';
+        'O ID externo do paciente deve ter no máximo 255 caracteres';
     }
 
     if (formData.first_name && formData.first_name.length > 100) {
-      errors.first_name = 'First name must be 100 characters or less';
+      errors.first_name = 'O nome deve ter no máximo 100 caracteres';
     }
 
     if (formData.last_name && formData.last_name.length > 100) {
-      errors.last_name = 'Last name must be 100 characters or less';
+      errors.last_name = 'O sobrenome deve ter no máximo 100 caracteres';
     }
 
     if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      errors.email = 'Please enter a valid email address';
+      errors.email = 'Insira um endereço de e-mail válido';
     }
 
     setFormErrors(errors);
@@ -112,7 +112,7 @@ function UsersPage() {
   if (isLoading) {
     return (
       <div className="p-6 md:p-8 space-y-6">
-        <PageHeader title="Users" description="Manage your platform users" />
+        <PageHeader title="Pacientes" description="Gerencie os pacientes da plataforma" />
         <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 p-6 backdrop-blur-xl">
           <div className="animate-pulse space-y-4">
             <div className="h-10 bg-muted/60 rounded-md w-full" />
@@ -132,9 +132,9 @@ function UsersPage() {
       <div className="p-6 md:p-8">
         <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 p-8 text-center backdrop-blur-xl">
           <p className="text-muted-foreground mb-4">
-            Failed to load users. Please try again.
+            Falha ao carregar os pacientes. Tente novamente.
           </p>
-          <Button onClick={() => refetch()}>Retry</Button>
+          <Button onClick={() => refetch()}>Tentar novamente</Button>
         </div>
       </div>
     );
@@ -147,12 +147,12 @@ function UsersPage() {
   return (
     <div className="p-6 md:p-8 space-y-6">
       <PageHeader
-        title="Users"
-        description="Manage your platform users and their wearable connections"
+        title="Pacientes"
+        description="Gerencie os pacientes e suas conexões com wearables"
         action={
           <Button onClick={() => setIsCreateDialogOpen(true)}>
             <Plus className="h-4 w-4" />
-            Add User
+            Adicionar paciente
           </Button>
         }
       />
@@ -174,14 +174,14 @@ function UsersPage() {
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-border/60 bg-muted/40">
             <UsersIcon className="h-6 w-6 text-muted-foreground" />
           </div>
-          <p className="text-muted-foreground mb-2">No users found</p>
+          <p className="text-muted-foreground mb-2">Nenhum paciente encontrado</p>
           <Button
             variant="outline"
             onClick={() => setIsCreateDialogOpen(true)}
             className="mt-4"
           >
             <Plus className="h-4 w-4" />
-            Create First User
+            Adicionar primeiro paciente
           </Button>
         </div>
       )}
@@ -198,21 +198,21 @@ function UsersPage() {
       >
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Create New User</DialogTitle>
+            <DialogTitle>Adicionar paciente</DialogTitle>
             <DialogDescription>
-              Create a new user to connect wearable devices and collect health
-              data.
+              Cadastre um novo paciente para conectar dispositivos wearables e
+              coletar dados de saúde.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="external_user_id" className="text-foreground/90">
-                External User ID
+                ID externo do paciente
               </Label>
               <Input
                 id="external_user_id"
                 type="text"
-                placeholder="e.g., user_12345 or external system ID"
+                placeholder="ex.: user_12345 ou ID de sistema externo"
                 value={formData.external_user_id || ''}
                 onChange={(e) =>
                   setFormData({
@@ -229,13 +229,13 @@ function UsersPage() {
                 </p>
               )}
               <p className="text-[10px] text-muted-foreground/70">
-                Your unique identifier for this user (max 255 characters)
+                Seu identificador único para este paciente (máx. 255 caracteres)
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <Label htmlFor="first_name" className="text-foreground/90">
-                  First Name
+                  Nome
                 </Label>
                 <Input
                   id="first_name"
@@ -256,7 +256,7 @@ function UsersPage() {
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="last_name" className="text-foreground/90">
-                  Last Name
+                  Sobrenome
                 </Label>
                 <Input
                   id="last_name"
@@ -278,7 +278,7 @@ function UsersPage() {
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="email" className="text-foreground/90">
-                Email
+                E-mail
               </Label>
               <Input
                 id="email"
@@ -299,10 +299,10 @@ function UsersPage() {
           </div>
           <DialogFooter className="gap-3">
             <Button variant="outline" onClick={handleCloseCreateDialog}>
-              Cancel
+              Cancelar
             </Button>
             <Button onClick={handleCreateUser} disabled={createUser.isPending}>
-              {createUser.isPending ? 'Creating...' : 'Create User'}
+              {createUser.isPending ? 'Adicionando...' : 'Adicionar paciente'}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -314,20 +314,20 @@ function UsersPage() {
       >
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Delete User?</DialogTitle>
+            <DialogTitle>Excluir paciente?</DialogTitle>
             <DialogDescription>
-              This action cannot be undone. This will permanently delete the
-              user and all associated data including:
+              Esta ação não pode ser desfeita. Isso excluirá permanentemente o
+              paciente e todos os dados associados, incluindo:
             </DialogDescription>
           </DialogHeader>
           <div>
             <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
-              <li>All wearable device connections</li>
-              <li>All health data (sleep, activity)</li>
-              <li>All automation triggers for this user</li>
+              <li>Todas as conexões com dispositivos wearables</li>
+              <li>Todos os dados de saúde (sono, atividade)</li>
+              <li>Todos os gatilhos de automação deste paciente</li>
             </ul>
             <div className="mt-4 p-3 bg-muted rounded-md">
-              <p className="text-xs text-muted-foreground">User ID:</p>
+              <p className="text-xs text-muted-foreground">ID do paciente:</p>
               <code className="font-mono text-sm text-foreground/90">
                 {deleteUserId}
               </code>
@@ -335,14 +335,14 @@ function UsersPage() {
           </div>
           <DialogFooter className="gap-3">
             <Button variant="outline" onClick={() => setDeleteUserId(null)}>
-              Cancel
+              Cancelar
             </Button>
             <Button
               variant="destructive"
               onClick={handleDeleteUser}
               disabled={deleteUser.isPending}
             >
-              {deleteUser.isPending ? 'Deleting...' : 'Delete User'}
+              {deleteUser.isPending ? 'Excluindo...' : 'Excluir paciente'}
             </Button>
           </DialogFooter>
         </DialogContent>

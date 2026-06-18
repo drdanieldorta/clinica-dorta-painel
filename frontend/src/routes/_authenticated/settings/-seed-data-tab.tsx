@@ -96,59 +96,59 @@ const CONTINUOUS_SERIES_GROUPS: {
   types: { id: string; label: string }[];
 }[] = [
   {
-    label: 'Heart & cardiovascular',
+    label: 'Coração e cardiovascular',
     types: [
-      { id: 'heart_rate', label: 'Heart rate' },
-      { id: 'resting_heart_rate', label: 'Resting heart rate' },
-      { id: 'heart_rate_variability_sdnn', label: 'HRV (SDNN)' },
+      { id: 'heart_rate', label: 'Frequência cardíaca' },
+      { id: 'resting_heart_rate', label: 'Frequência cardíaca em repouso' },
+      { id: 'heart_rate_variability_sdnn', label: 'VFC (SDNN)' },
     ],
   },
   {
-    label: 'Blood & respiratory',
+    label: 'Sangue e respiratório',
     types: [
-      { id: 'respiratory_rate', label: 'Respiratory rate' },
-      { id: 'oxygen_saturation', label: 'Oxygen saturation' },
-      { id: 'blood_glucose', label: 'Blood glucose' },
+      { id: 'respiratory_rate', label: 'Frequência respiratória' },
+      { id: 'oxygen_saturation', label: 'Saturação de oxigênio' },
+      { id: 'blood_glucose', label: 'Glicemia' },
     ],
   },
   {
-    label: 'Body',
+    label: 'Corpo',
     types: [
-      { id: 'weight', label: 'Weight' },
-      { id: 'body_fat_percentage', label: 'Body fat %' },
-      { id: 'body_temperature', label: 'Body temperature' },
-      { id: 'skin_temperature', label: 'Skin temperature' },
-      { id: 'vo2_max', label: 'VO₂ max' },
+      { id: 'weight', label: 'Peso' },
+      { id: 'body_fat_percentage', label: '% de gordura corporal' },
+      { id: 'body_temperature', label: 'Temperatura corporal' },
+      { id: 'skin_temperature', label: 'Temperatura da pele' },
+      { id: 'vo2_max', label: 'VO₂ máx' },
     ],
   },
   {
-    label: 'Activity',
+    label: 'Atividade',
     types: [
-      { id: 'steps', label: 'Steps' },
-      { id: 'energy', label: 'Energy burned' },
-      { id: 'basal_energy', label: 'Basal energy' },
-      { id: 'distance_walking_running', label: 'Distance (walk/run)' },
-      { id: 'flights_climbed', label: 'Flights climbed' },
-      { id: 'stand_time', label: 'Stand time' },
-      { id: 'exercise_time', label: 'Exercise time' },
+      { id: 'steps', label: 'Passos' },
+      { id: 'energy', label: 'Energia gasta' },
+      { id: 'basal_energy', label: 'Energia basal' },
+      { id: 'distance_walking_running', label: 'Distância (caminhada/corrida)' },
+      { id: 'flights_climbed', label: 'Lances de escada' },
+      { id: 'stand_time', label: 'Tempo em pé' },
+      { id: 'exercise_time', label: 'Tempo de exercício' },
     ],
   },
   {
-    label: 'Environmental',
+    label: 'Ambiental',
     types: [
-      { id: 'time_in_daylight', label: 'Time in daylight' },
-      { id: 'environmental_audio_exposure', label: 'Environmental audio' },
-      { id: 'headphone_audio_exposure', label: 'Headphone audio' },
+      { id: 'time_in_daylight', label: 'Tempo à luz do dia' },
+      { id: 'environmental_audio_exposure', label: 'Áudio ambiente' },
+      { id: 'headphone_audio_exposure', label: 'Áudio de fones' },
     ],
   },
   {
-    label: 'During workouts only',
+    label: 'Apenas durante treinos',
     types: [
-      { id: 'running_power', label: 'Running power' },
-      { id: 'running_speed', label: 'Running speed' },
-      { id: 'cadence', label: 'Cadence' },
-      { id: 'power', label: 'Power' },
-      { id: 'swimming_stroke_count', label: 'Swim stroke count' },
+      { id: 'running_power', label: 'Potência de corrida' },
+      { id: 'running_speed', label: 'Velocidade de corrida' },
+      { id: 'cadence', label: 'Cadência' },
+      { id: 'power', label: 'Potência' },
+      { id: 'swimming_stroke_count', label: 'Contagem de braçadas' },
     ],
   },
 ];
@@ -170,7 +170,7 @@ const STAGE_COLORS = {
 // backend/app/schemas/enums/workout_types.py (some niche types omitted).
 const WORKOUT_TYPE_GROUPS: { label: string; types: string[] }[] = [
   {
-    label: 'Running & walking',
+    label: 'Corrida e caminhada',
     types: [
       'running',
       'trail_running',
@@ -183,7 +183,7 @@ const WORKOUT_TYPE_GROUPS: { label: string; types: string[] }[] = [
     ],
   },
   {
-    label: 'Cycling',
+    label: 'Ciclismo',
     types: [
       'cycling',
       'indoor_cycling',
@@ -193,7 +193,7 @@ const WORKOUT_TYPE_GROUPS: { label: string; types: string[] }[] = [
     ],
   },
   {
-    label: 'Swimming & water',
+    label: 'Natação e água',
     types: [
       'swimming',
       'pool_swimming',
@@ -207,7 +207,7 @@ const WORKOUT_TYPE_GROUPS: { label: string; types: string[] }[] = [
     ],
   },
   {
-    label: 'Gym & fitness',
+    label: 'Academia e fitness',
     types: [
       'strength_training',
       'cardio_training',
@@ -218,11 +218,11 @@ const WORKOUT_TYPE_GROUPS: { label: string; types: string[] }[] = [
     ],
   },
   {
-    label: 'Mind & body',
+    label: 'Mente e corpo',
     types: ['yoga', 'pilates', 'stretching', 'meditation'],
   },
   {
-    label: 'Winter',
+    label: 'Inverno',
     types: [
       'cross_country_skiing',
       'alpine_skiing',
@@ -234,7 +234,7 @@ const WORKOUT_TYPE_GROUPS: { label: string; types: string[] }[] = [
     ],
   },
   {
-    label: 'Team sports',
+    label: 'Esportes coletivos',
     types: [
       'soccer',
       'basketball',
@@ -248,7 +248,7 @@ const WORKOUT_TYPE_GROUPS: { label: string; types: string[] }[] = [
     ],
   },
   {
-    label: 'Racket sports',
+    label: 'Esportes com raquete',
     types: [
       'tennis',
       'badminton',
@@ -259,7 +259,7 @@ const WORKOUT_TYPE_GROUPS: { label: string; types: string[] }[] = [
     ],
   },
   {
-    label: 'Combat & climbing',
+    label: 'Combate e escalada',
     types: [
       'boxing',
       'martial_arts',
@@ -270,7 +270,7 @@ const WORKOUT_TYPE_GROUPS: { label: string; types: string[] }[] = [
     ],
   },
   {
-    label: 'Multisport & other',
+    label: 'Multiesporte e outros',
     types: [
       'triathlon',
       'multisport',
@@ -473,11 +473,11 @@ export function SeedDataTab() {
       {/* Header */}
       <div>
         <h2 className="text-lg font-medium text-foreground">
-          Seed Data Generator
+          Gerador de dados de exemplo
         </h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Generate synthetic users with customizable health data profiles for
-          testing.
+          Gere pacientes sintéticos com perfis de dados de saúde personalizáveis
+          para testes.
         </p>
       </div>
 
@@ -485,7 +485,7 @@ export function SeedDataTab() {
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-6">
         <div className="flex items-center gap-3 mb-4">
           <Users className="h-4 w-4 text-muted-foreground" />
-          <h3 className="text-sm font-medium text-foreground">Users</h3>
+          <h3 className="text-sm font-medium text-foreground">Pacientes</h3>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <div className="flex items-center gap-3">
@@ -493,7 +493,7 @@ export function SeedDataTab() {
               htmlFor="num-users"
               className="text-sm text-muted-foreground"
             >
-              Number of users to create
+              Número de pacientes a criar
             </Label>
             <Input
               id="num-users"
@@ -512,11 +512,11 @@ export function SeedDataTab() {
           <div className="space-y-1.5">
             <div className="flex items-center gap-3">
               <Label className="text-sm text-muted-foreground whitespace-nowrap">
-                Override random seed
+                Substituir seed aleatória
               </Label>
               <Input
                 type="number"
-                placeholder="Auto-generated"
+                placeholder="Gerada automaticamente"
                 value={randomSeed}
                 onChange={(e) => setRandomSeed(e.target.value)}
                 className="w-48"
@@ -526,13 +526,13 @@ export function SeedDataTab() {
                   onClick={() => setRandomSeed(String(lastSeedUsed))}
                   className="text-xs text-muted-foreground hover:text-foreground/90 transition-colors whitespace-nowrap"
                 >
-                  Reuse last: {lastSeedUsed}
+                  Reutilizar última: {lastSeedUsed}
                 </button>
               )}
             </div>
             <p className="text-xs text-muted-foreground/70">
-              Seed and preset are embedded in generated user names - copy the
-              seed from there to reproduce data.
+              A seed e o preset ficam embutidos nos nomes dos pacientes gerados —
+              copie a seed de lá para reproduzir os dados.
             </p>
           </div>
         </div>
@@ -542,21 +542,21 @@ export function SeedDataTab() {
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-6">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-sm font-medium text-foreground">
-            Profile Presets
+            Presets de perfil
           </h3>
           {activePreset && (
             <button
               onClick={resetToDefault}
               className="text-xs text-muted-foreground hover:text-foreground/90 transition-colors"
             >
-              Reset to default
+              Restaurar padrão
             </button>
           )}
         </div>
         {presetsLoading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm">
             <Loader2 className="h-4 w-4 animate-spin" />
-            Loading presets...
+            Carregando presets...
           </div>
         ) : (
           <div className="grid grid-cols-3 gap-3">
@@ -587,7 +587,7 @@ export function SeedDataTab() {
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <Dumbbell className="h-4 w-4 text-muted-foreground" />
-            <h3 className="text-sm font-medium text-foreground">Workouts</h3>
+            <h3 className="text-sm font-medium text-foreground">Treinos</h3>
           </div>
           <Switch
             checked={profile.generate_workouts}
@@ -602,7 +602,7 @@ export function SeedDataTab() {
           <div className="space-y-4 pt-2">
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <Label className="text-xs text-muted-foreground">Count</Label>
+                <Label className="text-xs text-muted-foreground">Quantidade</Label>
                 <Input
                   type="number"
                   min={1}
@@ -623,7 +623,7 @@ export function SeedDataTab() {
               </div>
               <div>
                 <Label className="text-xs text-muted-foreground">
-                  Duration min (min)
+                  Duração mín (min)
                 </Label>
                 <Input
                   type="number"
@@ -645,7 +645,7 @@ export function SeedDataTab() {
               </div>
               <div>
                 <Label className="text-xs text-muted-foreground">
-                  Duration max (min)
+                  Duração máx (min)
                 </Label>
                 <Input
                   type="number"
@@ -671,13 +671,13 @@ export function SeedDataTab() {
               <div className="flex items-center gap-2 mb-2">
                 <CalendarDays className="h-3.5 w-3.5 text-muted-foreground" />
                 <Label className="text-xs text-muted-foreground">
-                  Date range
+                  Intervalo de datas
                 </Label>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label className="text-xs text-muted-foreground/70">
-                    From
+                    De
                   </Label>
                   <Input
                     type="date"
@@ -696,7 +696,7 @@ export function SeedDataTab() {
                   />
                 </div>
                 <div>
-                  <Label className="text-xs text-muted-foreground/70">To</Label>
+                  <Label className="text-xs text-muted-foreground/70">Até</Label>
                   <Input
                     type="date"
                     value={profile.workout_config.date_to ?? ''}
@@ -718,9 +718,9 @@ export function SeedDataTab() {
 
             <div className="space-y-3">
               <Label className="text-xs text-muted-foreground block">
-                Workout types{' '}
+                Tipos de treino{' '}
                 <span className="text-muted-foreground/70">
-                  (none selected = all types)
+                  (nenhum selecionado = todos os tipos)
                 </span>
               </Label>
               {WORKOUT_TYPE_GROUPS.map((group) => (
@@ -756,7 +756,7 @@ export function SeedDataTab() {
           <div className="flex items-center gap-3">
             <Moon className="h-4 w-4 text-muted-foreground" />
             <h3 className="text-sm font-medium text-foreground">
-              Sleep Records
+              Registros de sono
             </h3>
           </div>
           <Switch
@@ -772,7 +772,7 @@ export function SeedDataTab() {
           <div className="space-y-4 pt-2">
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <Label className="text-xs text-muted-foreground">Count</Label>
+                <Label className="text-xs text-muted-foreground">Quantidade</Label>
                 <Input
                   type="number"
                   min={1}
@@ -793,7 +793,7 @@ export function SeedDataTab() {
               </div>
               <div>
                 <Label className="text-xs text-muted-foreground">
-                  Duration min (min)
+                  Duração mín (min)
                 </Label>
                 <Input
                   type="number"
@@ -815,7 +815,7 @@ export function SeedDataTab() {
               </div>
               <div>
                 <Label className="text-xs text-muted-foreground">
-                  Duration max (min)
+                  Duração máx (min)
                 </Label>
                 <Input
                   type="number"
@@ -841,13 +841,13 @@ export function SeedDataTab() {
               <div className="flex items-center gap-2 mb-2">
                 <CalendarDays className="h-3.5 w-3.5 text-muted-foreground" />
                 <Label className="text-xs text-muted-foreground">
-                  Date range
+                  Intervalo de datas
                 </Label>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label className="text-xs text-muted-foreground/70">
-                    From
+                    De
                   </Label>
                   <Input
                     type="date"
@@ -866,7 +866,7 @@ export function SeedDataTab() {
                   />
                 </div>
                 <div>
-                  <Label className="text-xs text-muted-foreground/70">To</Label>
+                  <Label className="text-xs text-muted-foreground/70">Até</Label>
                   <Input
                     type="date"
                     value={profile.sleep_config.date_to ?? ''}
@@ -886,9 +886,9 @@ export function SeedDataTab() {
               </div>
               {sleepCountExceedsDays && (
                 <p className="text-xs text-[hsl(var(--destructive-muted))] mt-2">
-                  Sleep count ({profile.sleep_config.count}) exceeds the number
-                  of days in the selected range ({sleepDays}). Each day can have
-                  at most one sleep record.
+                  A quantidade de registros de sono ({profile.sleep_config.count})
+                  excede o número de dias no intervalo selecionado ({sleepDays}).
+                  Cada dia pode ter no máximo um registro de sono.
                 </p>
               )}
             </div>
@@ -896,7 +896,7 @@ export function SeedDataTab() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <Label className="text-xs text-muted-foreground">
-                  Nap chance (%)
+                  Chance de cochilo (%)
                 </Label>
                 <Input
                   type="number"
@@ -935,9 +935,9 @@ export function SeedDataTab() {
                   htmlFor="weekend-catchup"
                   className="text-sm text-muted-foreground"
                 >
-                  Weekend catch-up
+                  Recuperação de fim de semana
                   <span className="block text-xs text-muted-foreground/70">
-                    Short weekday sleep, long weekend sleep
+                    Sono curto nos dias úteis, sono longo no fim de semana
                   </span>
                 </Label>
               </div>
@@ -946,7 +946,7 @@ export function SeedDataTab() {
             {/* Stage Distribution */}
             <div className="border-t border-border/60 pt-4 mt-2">
               <Label className="text-xs text-muted-foreground mb-3 block">
-                Stage Distribution
+                Distribuição de estágios
               </Label>
 
               {/* Profile pills */}
@@ -972,17 +972,17 @@ export function SeedDataTab() {
                   <span className="h-2.5 w-2.5" />
                   <span />
                   <span className="text-[10px] text-muted-foreground/70 text-center">
-                    Min %
+                    Mín %
                   </span>
                   <span className="text-[10px] text-muted-foreground/70 text-center">
-                    Max %
+                    Máx %
                   </span>
                 </div>
                 {(
                   [
-                    ['deep', 'Deep', 'deep_pct_range'],
+                    ['deep', 'Profundo', 'deep_pct_range'],
                     ['rem', 'REM', 'rem_pct_range'],
-                    ['awake', 'Awake', 'awake_pct_range'],
+                    ['awake', 'Acordado', 'awake_pct_range'],
                   ] as const
                 ).map(([key, label, field]) => (
                   <div
@@ -1034,7 +1034,7 @@ export function SeedDataTab() {
                   <span
                     className={`h-2.5 w-2.5 rounded-full ${STAGE_COLORS.light}`}
                   />
-                  <span className="text-xs text-muted-foreground">Light</span>
+                  <span className="text-xs text-muted-foreground">Leve</span>
                   <span className="text-xs text-muted-foreground/70 text-center">
                     ~{lightMin}%
                   </span>
@@ -1064,16 +1064,16 @@ export function SeedDataTab() {
                 />
               </div>
               <div className="flex justify-between text-[10px] text-muted-foreground/70 mt-1">
-                <span>Deep {Math.round(deepMid)}%</span>
+                <span>Profundo {Math.round(deepMid)}%</span>
                 <span>REM {Math.round(remMid)}%</span>
-                <span>Light {Math.round(lightMid)}%</span>
-                <span>Awake {Math.round(awakeMid)}%</span>
+                <span>Leve {Math.round(lightMid)}%</span>
+                <span>Acordado {Math.round(awakeMid)}%</span>
               </div>
 
               {stageDistInvalid && (
                 <p className="text-xs text-[hsl(var(--destructive-muted))] mt-2">
-                  Sum of max percentages ({stageMaxSum}%) exceeds 95% - not
-                  enough room for light sleep.
+                  A soma das porcentagens máximas ({stageMaxSum}%) excede 95% —
+                  não há espaço suficiente para o sono leve.
                 </p>
               )}
             </div>
@@ -1086,7 +1086,7 @@ export function SeedDataTab() {
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <Activity className="h-4 w-4 text-muted-foreground" />
-            <h3 className="text-sm font-medium text-foreground">Time Series</h3>
+            <h3 className="text-sm font-medium text-foreground">Séries temporais</h3>
           </div>
           <Switch
             checked={profile.generate_time_series}
@@ -1100,22 +1100,23 @@ export function SeedDataTab() {
         {profile.generate_time_series && (
           <div className="space-y-5">
             <p className="text-xs text-muted-foreground">
-              Continuous samples are emitted across the date range below,
-              independently of workouts. Workout-specific metrics (running
-              power, cadence, ...) still come from the workout generator.
+              Amostras contínuas são emitidas ao longo do intervalo de datas
+              abaixo, independentemente dos treinos. Métricas específicas de
+              treino (potência de corrida, cadência, ...) ainda vêm do gerador de
+              treinos.
             </p>
 
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <CalendarDays className="h-3.5 w-3.5 text-muted-foreground" />
                 <Label className="text-xs text-muted-foreground">
-                  Date range
+                  Intervalo de datas
                 </Label>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label className="text-xs text-muted-foreground/70">
-                    From
+                    De
                   </Label>
                   <Input
                     type="date"
@@ -1134,7 +1135,7 @@ export function SeedDataTab() {
                   />
                 </div>
                 <div>
-                  <Label className="text-xs text-muted-foreground/70">To</Label>
+                  <Label className="text-xs text-muted-foreground/70">Até</Label>
                   <Input
                     type="date"
                     value={profile.time_series_config.date_to ?? ''}
@@ -1166,7 +1167,7 @@ export function SeedDataTab() {
                 return (
                   <div className="flex items-center justify-between">
                     <Label className="text-xs text-muted-foreground">
-                      Series types
+                      Tipos de série
                     </Label>
                     <button
                       onClick={() => {
@@ -1182,7 +1183,7 @@ export function SeedDataTab() {
                       }}
                       className="text-xs text-muted-foreground hover:text-foreground/90"
                     >
-                      {allEnabled ? 'Clear all' : 'Select all'}
+                      {allEnabled ? 'Limpar tudo' : 'Selecionar tudo'}
                     </button>
                   </div>
                 );
@@ -1228,7 +1229,7 @@ export function SeedDataTab() {
 
               <div>
                 <div className="text-xs text-muted-foreground/70 mb-1.5 uppercase tracking-wide">
-                  Paired
+                  Pareado
                 </div>
                 <button
                   onClick={() => {
@@ -1248,7 +1249,7 @@ export function SeedDataTab() {
                       : 'border-border text-muted-foreground hover:border-border-hover'
                   }`}
                 >
-                  Blood pressure (systolic + diastolic)
+                  Pressão arterial (sistólica + diastólica)
                 </button>
               </div>
             </div>
@@ -1260,9 +1261,9 @@ export function SeedDataTab() {
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-6">
         <div className="flex items-center gap-3 mb-4">
           <Wifi className="h-4 w-4 text-muted-foreground" />
-          <h3 className="text-sm font-medium text-foreground">Providers</h3>
+          <h3 className="text-sm font-medium text-foreground">Provedores</h3>
           <span className="text-xs text-muted-foreground/70">
-            (none selected = random {profile.num_connections})
+            (nenhum selecionado = {profile.num_connections} aleatórios)
           </span>
         </div>
         <div className="flex flex-wrap gap-2 mb-4">
@@ -1282,7 +1283,7 @@ export function SeedDataTab() {
         </div>
         <div className="flex items-center gap-3">
           <Label className="text-xs text-muted-foreground">
-            Connections per user
+            Conexões por paciente
           </Label>
           <Input
             type="number"
@@ -1322,11 +1323,11 @@ export function SeedDataTab() {
               <Play className="h-4 w-4" />
             )}
             {generateMutation.isPending
-              ? 'Dispatching...'
-              : `Generate ${numUsers} user${numUsers > 1 ? 's' : ''}`}
+              ? 'Enviando...'
+              : `Gerar ${numUsers} paciente${numUsers > 1 ? 's' : ''}`}
           </Button>
           <span className="text-xs text-muted-foreground/70">
-            Data generation runs in the background via Celery.
+            A geração de dados é executada em segundo plano via Celery.
           </span>
         </div>
       </div>

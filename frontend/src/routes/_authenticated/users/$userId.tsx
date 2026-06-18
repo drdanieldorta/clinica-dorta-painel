@@ -121,13 +121,13 @@ function UserDetailPage() {
     () => [
       {
         id: 'profile',
-        label: 'Profile',
+        label: 'Perfil',
         icon: User,
         content: <ProfileSection userId={userId} />,
       },
       {
         id: 'workouts',
-        label: 'Workouts',
+        label: 'Treinos',
         icon: Dumbbell,
         content: (
           <WorkoutSection
@@ -139,7 +139,7 @@ function UserDetailPage() {
       },
       {
         id: 'activity',
-        label: 'Activity',
+        label: 'Atividade',
         icon: Activity,
         content: (
           <ActivitySection
@@ -151,7 +151,7 @@ function UserDetailPage() {
       },
       {
         id: 'sleep',
-        label: 'Sleep',
+        label: 'Sono',
         icon: Moon,
         content: (
           <SleepSection
@@ -163,13 +163,13 @@ function UserDetailPage() {
       },
       {
         id: 'body',
-        label: 'Body',
+        label: 'Corpo',
         icon: Scale,
         content: <BodySection userId={userId} />,
       },
       {
         id: 'scores',
-        label: 'Scores',
+        label: 'Pontuações',
         icon: Trophy,
         content: (
           <ScoresSection
@@ -183,7 +183,7 @@ function UserDetailPage() {
         ? [
             {
               id: 'womens-health',
-              label: "Women's Health",
+              label: 'Saúde da mulher',
               icon: Heart,
               content: (
                 <WomensHealthSection
@@ -211,7 +211,7 @@ function UserDetailPage() {
     const pairLink = `${window.location.origin}/users/${userId}/pair`;
     const success = await copyToClipboard(
       pairLink,
-      'Pairing link copied to clipboard'
+      'Link de pareamento copiado para a área de transferência'
     );
     if (success) {
       setCopied(true);
@@ -242,7 +242,7 @@ function UserDetailPage() {
   const handleCopyCode = async () => {
     const success = await copyToClipboard(
       invitationCodeData?.code || '',
-      'Invitation code copied to clipboard'
+      'Código de convite copiado para a área de transferência'
     );
     if (success) {
       setCodeCopied(true);
@@ -253,11 +253,11 @@ function UserDetailPage() {
     return (
       <div className="p-8">
         <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-12 text-center">
-          <p className="text-muted-foreground">User not found</p>
+          <p className="text-muted-foreground">Paciente não encontrado</p>
           <Button variant="outline" className="mt-4" asChild>
             <Link to={ROUTES.users}>
               <ArrowLeft className="h-4 w-4" />
-              Back to Users
+              Voltar para pacientes
             </Link>
           </Button>
         </div>
@@ -286,10 +286,10 @@ function UserDetailPage() {
               <h1 className="text-2xl font-medium text-foreground">
                 {user?.first_name || user?.last_name
                   ? `${user?.first_name || ''} ${user?.last_name || ''}`.trim()
-                  : 'Unnamed User'}
+                  : 'Paciente sem nome'}
               </h1>
               <p className="text-sm text-muted-foreground">
-                {user?.email || 'No email'}
+                {user?.email || 'Sem e-mail'}
               </p>
             </div>
           )}
@@ -299,12 +299,12 @@ function UserDetailPage() {
             {copied ? (
               <>
                 <Check className="h-4 w-4 text-[hsl(var(--success-muted))]" />
-                Copied!
+                Copiado!
               </>
             ) : (
               <>
                 <LinkIcon className="h-4 w-4" />
-                Copy Pairing Link
+                Copiar link de pareamento
               </>
             )}
           </Button>
@@ -318,18 +318,18 @@ function UserDetailPage() {
                 {isGeneratingCode ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Generating...
+                    Gerando...
                   </>
                 ) : (
                   <>
                     <Smartphone className="h-4 w-4" />
-                    Connect Mobile App
+                    Conectar app móvel
                   </>
                 )}
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom">
-              Generate a one-time code to connect the Open Wearables iOS app
+              Gere um código de uso único para conectar o app iOS Open Wearables
             </TooltipContent>
           </Tooltip>
           <input
@@ -348,7 +348,7 @@ function UserDetailPage() {
                 <Button
                   variant="secondary"
                   size="icon"
-                  aria-label="More user actions"
+                  aria-label="Mais ações do paciente"
                 >
                   <Ellipsis className="h-4 w-4" />
                 </Button>
@@ -366,7 +366,7 @@ function UserDetailPage() {
                   ) : (
                     <Upload className="h-4 w-4" />
                   )}
-                  {isUploading ? 'Uploading...' : 'Upload Apple Health XML'}
+                  {isUploading ? 'Enviando...' : 'Enviar XML do Apple Health'}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -375,22 +375,23 @@ function UserDetailPage() {
                   onSelect={() => setIsDeleteDialogOpen(true)}
                 >
                   <Trash2 className="h-4 w-4" />
-                  {isDeleting ? 'Deleting...' : 'Delete User'}
+                  {isDeleting ? 'Excluindo...' : 'Excluir paciente'}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Delete User</AlertDialogTitle>
+                <AlertDialogTitle>Excluir paciente</AlertDialogTitle>
                 <AlertDialogDescription>
-                  Are you sure you want to delete this user? This action cannot
-                  be undone and will permanently remove all associated data.
+                  Tem certeza de que deseja excluir este paciente? Esta ação não
+                  pode ser desfeita e removerá permanentemente todos os dados
+                  associados.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>Cancelar</AlertDialogCancel>
                 <AlertDialogAction onClick={handleDelete}>
-                  Delete
+                  Excluir
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -419,17 +420,17 @@ function UserDetailPage() {
       <Dialog open={isCodeDialogOpen} onOpenChange={setIsCodeDialogOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Connect Mobile App</DialogTitle>
+            <DialogTitle>Conectar app móvel</DialogTitle>
             <DialogDescription>
-              Enter these details in the Open Wearables iOS app to connect it to
-              this user's account. The invitation code is single-use and will
-              expire.
+              Insira estes dados no app iOS Open Wearables para conectá-lo à
+              conta deste paciente. O código de convite é de uso único e
+              expirará.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="api-url" className="text-foreground/90">
-                API URL
+                URL da API
               </Label>
               <div className="flex items-center gap-2">
                 <Input
@@ -442,7 +443,7 @@ function UserDetailPage() {
                   onClick={async () => {
                     const success = await copyToClipboard(
                       API_CONFIG.baseUrl,
-                      'API URL copied to clipboard'
+                      'URL da API copiada para a área de transferência'
                     );
                     if (success) {
                       setUrlCopied(true);
@@ -452,7 +453,7 @@ function UserDetailPage() {
                   variant="outline"
                   size="icon"
                   className="shrink-0"
-                  aria-label="Copy API URL"
+                  aria-label="Copiar URL da API"
                 >
                   {urlCopied ? (
                     <Check className="h-4 w-4 text-[hsl(var(--success-muted))]" />
@@ -464,7 +465,7 @@ function UserDetailPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="invitation-code" className="text-foreground/90">
-                Invitation Code
+                Código de convite
               </Label>
               <div className="flex items-center gap-2">
                 <Input
@@ -478,7 +479,7 @@ function UserDetailPage() {
                   variant="outline"
                   size="icon"
                   className="shrink-0"
-                  aria-label="Copy invitation code"
+                  aria-label="Copiar código de convite"
                 >
                   {codeCopied ? (
                     <Check className="h-4 w-4 text-[hsl(var(--success-muted))]" />
@@ -489,7 +490,7 @@ function UserDetailPage() {
               </div>
               {invitationCodeData?.expires_at && (
                 <p className="text-xs text-muted-foreground">
-                  Expires:{' '}
+                  Expira em:{' '}
                   {new Date(invitationCodeData.expires_at).toLocaleString()}
                 </p>
               )}

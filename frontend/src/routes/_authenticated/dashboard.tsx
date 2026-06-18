@@ -48,8 +48,8 @@ function DashboardPage() {
 
       <div className="relative space-y-6">
         <PageHeader
-          title="Dashboard"
-          description="Your platform overview and key metrics"
+          title="Painel"
+          description="Visão geral da plataforma e principais métricas"
           badge={
             <div className="inline-flex items-center gap-2 rounded-full border border-[hsl(var(--success-muted)/0.3)] bg-[hsl(var(--success-muted)/0.08)] px-3 py-1">
               <span className="relative flex h-1.5 w-1.5">
@@ -57,7 +57,7 @@ function DashboardPage() {
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[hsl(var(--success-muted))]" />
               </span>
               <span className="text-[10px] font-medium uppercase tracking-wider text-[hsl(var(--success-muted))]">
-                Live
+                Ao vivo
               </span>
             </div>
           }

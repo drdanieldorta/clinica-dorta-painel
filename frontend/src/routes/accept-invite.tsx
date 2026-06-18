@@ -48,18 +48,18 @@ const STATUS_CONFIG = {
     iconBg: 'bg-emerald-500/20',
     iconColor: 'text-emerald-400',
     icon: CheckCircle2,
-    title: 'Welcome to the Team!',
+    title: 'Bem-vindo à equipe!',
     description:
-      'Your account has been created successfully. Redirecting you to sign in...',
+      'Sua conta foi criada com sucesso. Redirecionando para a tela de entrada...',
   },
   invalid: {
     glowColor: 'bg-red-900/20',
     iconBg: 'bg-red-500/20',
     iconColor: 'text-red-400',
     icon: AlertCircle,
-    title: 'Invalid Invitation Link',
+    title: 'Link de convite inválido',
     description:
-      'This invitation link is invalid or has expired. Please contact your team administrator for a new invitation.',
+      'Este link de convite é inválido ou expirou. Entre em contato com o administrador da sua equipe para obter um novo convite.',
   },
 } as const;
 
@@ -112,7 +112,7 @@ function AcceptInvitePage() {
             type: 'manual',
             message:
               error.message ||
-              'Failed to accept invitation. The link may be invalid or expired.',
+              'Falha ao aceitar o convite. O link pode estar inválido ou expirado.',
           });
         },
       }
@@ -158,7 +158,7 @@ function AcceptInvitePage() {
                 to={ROUTES.login}
                 className="w-full bg-white text-black hover:bg-zinc-200 font-medium text-sm h-9 rounded-md transition-colors flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(255,255,255,0.1)]"
               >
-                Sign In Now
+                Entrar agora
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -169,7 +169,7 @@ function AcceptInvitePage() {
                 className="flex items-center justify-center gap-2 text-sm text-zinc-500 hover:text-white transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
-                Back to sign in
+                Voltar para entrar
               </Link>
             </div>
           )}
@@ -187,10 +187,10 @@ function AcceptInvitePage() {
             <div className="w-full max-w-sm mx-auto space-y-6 my-auto py-8">
               <div className="space-y-2">
                 <h1 className="text-2xl font-medium tracking-tight text-white">
-                  Accept Invitation
+                  Aceitar convite
                 </h1>
                 <p className="text-sm text-zinc-500">
-                  Complete your account setup to join the team
+                  Conclua a configuração da sua conta para entrar na equipe
                 </p>
               </div>
 
@@ -204,11 +204,11 @@ function AcceptInvitePage() {
                       htmlFor="first_name"
                       className="text-xs text-zinc-300"
                     >
-                      First name
+                      Nome
                     </Label>
                     <Input
                       id="first_name"
-                      placeholder="John"
+                      placeholder="João"
                       className="bg-zinc-900/50 border-zinc-800"
                       {...form.register('first_name')}
                     />
@@ -223,11 +223,11 @@ function AcceptInvitePage() {
                       htmlFor="last_name"
                       className="text-xs text-zinc-300"
                     >
-                      Last name
+                      Sobrenome
                     </Label>
                     <Input
                       id="last_name"
-                      placeholder="Doe"
+                      placeholder="Silva"
                       className="bg-zinc-900/50 border-zinc-800"
                       {...form.register('last_name')}
                     />
@@ -241,13 +241,13 @@ function AcceptInvitePage() {
 
                 <div className="space-y-1.5">
                   <Label htmlFor="password" className="text-xs text-zinc-300">
-                    Password
+                    Senha
                   </Label>
                   <div className="relative">
                     <Input
                       type={showPassword ? 'text' : 'password'}
                       id="password"
-                      placeholder="At least 8 characters"
+                      placeholder="Pelo menos 8 caracteres"
                       className="bg-zinc-900/50 border-zinc-800 pr-10"
                       {...form.register('password')}
                     />
@@ -275,13 +275,13 @@ function AcceptInvitePage() {
                     htmlFor="confirmPassword"
                     className="text-xs text-zinc-300"
                   >
-                    Confirm password
+                    Confirmar senha
                   </Label>
                   <div className="relative">
                     <Input
                       type={showConfirmPassword ? 'text' : 'password'}
                       id="confirmPassword"
-                      placeholder="Confirm your password"
+                      placeholder="Confirme sua senha"
                       className="bg-zinc-900/50 border-zinc-800 pr-10"
                       {...form.register('confirmPassword')}
                     />
@@ -320,11 +320,11 @@ function AcceptInvitePage() {
                   {acceptInvitationMutation.isPending ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Creating account...
+                      Criando conta...
                     </>
                   ) : (
                     <>
-                      Join Team
+                      Entrar na equipe
                       <ArrowRight className="w-4 h-4 opacity-60" />
                     </>
                   )}
@@ -332,12 +332,12 @@ function AcceptInvitePage() {
               </form>
 
               <p className="text-center text-sm text-zinc-500">
-                Already have an account?{' '}
+                Já tem uma conta?{' '}
                 <Link
                   to={ROUTES.login}
                   className="text-white hover:text-zinc-200 transition-colors"
                 >
-                  Sign in
+                  Entrar
                 </Link>
               </p>
             </div>
@@ -355,11 +355,11 @@ function AcceptInvitePage() {
                   <Users className="w-8 h-8 text-zinc-400" />
                 </div>
                 <h2 className="text-xl font-medium text-white text-center">
-                  You've Been Invited
+                  Você foi convidado
                 </h2>
                 <p className="text-sm text-zinc-500 text-center">
-                  A team member has invited you to join their organization on
-                  Open Wearables. Complete your registration to get started.
+                  Um membro da equipe convidou você para entrar na organização
+                  dele no Open Wearables. Conclua seu cadastro para começar.
                 </p>
               </div>
             </div>

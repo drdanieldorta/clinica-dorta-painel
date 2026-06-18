@@ -23,37 +23,37 @@ interface TabConfig {
 const tabs: TabConfig[] = [
   {
     id: 'credentials',
-    label: 'Credentials',
+    label: 'Credenciais',
     component: CredentialsTab,
   },
   {
     id: 'providers',
-    label: 'Providers',
+    label: 'Provedores',
     component: ProvidersTab,
   },
   {
     id: 'priorities',
-    label: 'Priorities',
+    label: 'Prioridades',
     component: PrioritiesTab,
   },
   {
     id: 'data-lifecycle',
-    label: 'Data Lifecycle',
+    label: 'Ciclo de vida dos dados',
     component: DataLifecycleTab,
   },
   {
     id: 'team',
-    label: 'Team',
+    label: 'Equipe',
     component: TeamTab,
   },
   {
     id: 'security',
-    label: 'Security',
+    label: 'Segurança',
     component: SecurityTab,
   },
   {
     id: 'seed-data',
-    label: 'Seed Data',
+    label: 'Dados de exemplo',
     component: SeedDataTab,
   },
 ];
@@ -64,8 +64,8 @@ function SettingsPage() {
   return (
     <div className="p-6 md:p-8 space-y-6">
       <PageHeader
-        title="Settings"
-        description="Manage your settings and preferences"
+        title="Configurações"
+        description="Gerencie suas configurações e preferências"
       />
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>

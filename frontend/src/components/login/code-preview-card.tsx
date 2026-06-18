@@ -20,7 +20,7 @@ export function CodePreviewCard() {
         {/* Code Content */}
         <div className="p-5 font-mono text-[11px] leading-relaxed">
           <div className="flex gap-2 text-muted-foreground mb-2">
-            <span>// Define natural language automation</span>
+            <span>// Defina automação em linguagem natural</span>
           </div>
           <div className="text-blue-400">
             const <span className="text-foreground">insight</span> ={' '}
@@ -63,7 +63,7 @@ export function CodePreviewCard() {
           </div>
           <div className="flex items-center gap-1.5 text-[9px] text-[hsl(var(--success-muted))]">
             <div className="w-1.5 h-1.5 rounded-full bg-[hsl(var(--success-muted))] animate-pulse" />
-            Connected
+            Conectado
           </div>
         </div>
       </div>
@@ -71,20 +71,20 @@ export function CodePreviewCard() {
       {/* Text Content */}
       <div className="mt-8 text-center max-w-[300px]">
         <h2 className="text-base font-medium text-foreground tracking-tight mb-2">
-          Normalized Health Data
+          Dados de saúde normalizados
         </h2>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Connect Garmin, Fitbit, Oura, and more with a single API.
+          Conecte Garmin, Fitbit, Oura e muito mais com uma única API.
         </p>
         <div className="mt-6 flex items-center justify-center gap-4">
           <div className="flex flex-col items-center gap-1">
             <ShieldCheck className="w-4 h-4 text-muted-foreground" />
-            <span className="text-[9px] text-muted-foreground/70">Secure</span>
+            <span className="text-[9px] text-muted-foreground/70">Seguro</span>
           </div>
           <div className="w-px h-6 bg-muted" />
           <div className="flex flex-col items-center gap-1">
             <Zap className="w-4 h-4 text-muted-foreground" />
-            <span className="text-[9px] text-muted-foreground/70">Fast</span>
+            <span className="text-[9px] text-muted-foreground/70">Rápido</span>
           </div>
           <div className="w-px h-6 bg-muted" />
           <div className="flex flex-col items-center gap-1">

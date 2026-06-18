@@ -31,20 +31,20 @@ function statusBadge(status: number | string) {
   if (SUCCESS_STATUSES.has(status)) {
     return (
       <Badge className="bg-[hsl(var(--success-muted)/0.15)] text-[hsl(var(--success-muted))] border border-[hsl(var(--success-muted)/0.3)]">
-        Success
+        Sucesso
       </Badge>
     );
   }
   if (PENDING_STATUSES.has(status)) {
     return (
       <Badge className="bg-[hsl(var(--warning-muted)/0.15)] text-[hsl(var(--warning-muted))] border border-[hsl(var(--warning-muted)/0.3)]">
-        Pending
+        Pendente
       </Badge>
     );
   }
   return (
     <Badge className="bg-[hsl(var(--destructive-muted)/0.15)] text-[hsl(var(--destructive-muted))] border border-[hsl(var(--destructive-muted)/0.3)]">
-      Failed
+      Falhou
     </Badge>
   );
 }
@@ -74,10 +74,10 @@ export function WebhookAttemptsTable({
   if (!attempts.length) {
     return (
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-12 text-center">
-        <p className="text-sm text-muted-foreground">No deliveries yet.</p>
+        <p className="text-sm text-muted-foreground">Nenhuma entrega ainda.</p>
         <p className="text-xs text-muted-foreground/70 mt-1">
-          Send a test event or wait for real activity to see delivery attempts
-          here.
+          Envie um evento de teste ou aguarde atividade real para ver as
+          tentativas de entrega aqui.
         </p>
       </div>
     );
@@ -90,10 +90,10 @@ export function WebhookAttemptsTable({
           <TableHeader>
             <TableRow className="border-border/60 hover:bg-transparent">
               <TableHead className="text-muted-foreground">Status</TableHead>
-              <TableHead className="text-muted-foreground">Code</TableHead>
-              <TableHead className="text-muted-foreground">Event</TableHead>
-              <TableHead className="text-muted-foreground">Duration</TableHead>
-              <TableHead className="text-muted-foreground">When</TableHead>
+              <TableHead className="text-muted-foreground">Código</TableHead>
+              <TableHead className="text-muted-foreground">Evento</TableHead>
+              <TableHead className="text-muted-foreground">Duração</TableHead>
+              <TableHead className="text-muted-foreground">Quando</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -135,7 +135,7 @@ export function WebhookAttemptsTable({
         <SheetContent className="w-full sm:max-w-xl border-border/60">
           <SheetHeader>
             <SheetTitle className="text-foreground">
-              Delivery attempt
+              Tentativa de entrega
             </SheetTitle>
             <SheetDescription>
               {selected?.id && (
@@ -149,15 +149,15 @@ export function WebhookAttemptsTable({
             <div className="overflow-y-auto px-4 space-y-4 text-sm">
               <div className="grid grid-cols-2 gap-3">
                 <Field label="Status">{statusBadge(selected.status)}</Field>
-                <Field label="HTTP code">
+                <Field label="Código HTTP">
                   <span
                     className={`font-mono ${statusCodeColor(selected.responseStatusCode)}`}
                   >
                     {selected.responseStatusCode}
                   </span>
                 </Field>
-                <Field label="Duration">{selected.responseDurationMs} ms</Field>
-                <Field label="When">
+                <Field label="Duração">{selected.responseDurationMs} ms</Field>
+                <Field label="Quando">
                   {selected.timestamp
                     ? new Date(selected.timestamp).toLocaleString()
                     : '-'}
@@ -168,14 +168,14 @@ export function WebhookAttemptsTable({
                   {selected.url}
                 </code>
               </Field>
-              <Field label="Event type">
+              <Field label="Tipo de evento">
                 <code className="font-mono text-xs text-foreground/90">
                   {selected.msg?.eventType ?? '-'}
                 </code>
               </Field>
-              <Field label="Response body">
+              <Field label="Corpo da resposta">
                 <pre className="text-xs text-foreground/90 bg-card border border-border/60 rounded-md p-3 overflow-x-auto whitespace-pre-wrap break-all">
-                  {selected.response || '(empty)'}
+                  {selected.response || '(vazio)'}
                 </pre>
               </Field>
               {selected.msg?.payload && (

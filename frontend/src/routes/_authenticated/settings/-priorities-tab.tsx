@@ -24,13 +24,13 @@ const PROVIDER_INFO: Record<string, { name: string; color: string }> = {
 
 // Device type display info
 const DEVICE_TYPE_INFO: Record<string, { name: string; icon: string }> = {
-  watch: { name: 'Watch', icon: '⌚' },
-  band: { name: 'Band', icon: '📿' },
-  ring: { name: 'Ring', icon: '💍' },
-  phone: { name: 'Phone', icon: '📱' },
-  scale: { name: 'Scale', icon: '⚖️' },
-  other: { name: 'Other', icon: '📦' },
-  unknown: { name: 'Unknown', icon: '❓' },
+  watch: { name: 'Relógio', icon: '⌚' },
+  band: { name: 'Pulseira', icon: '📿' },
+  ring: { name: 'Anel', icon: '💍' },
+  phone: { name: 'Celular', icon: '📱' },
+  scale: { name: 'Balança', icon: '⚖️' },
+  other: { name: 'Outro', icon: '📦' },
+  unknown: { name: 'Desconhecido', icon: '❓' },
 };
 
 interface ProviderItemProps {
@@ -60,7 +60,7 @@ function ProviderItem({
           onClick={onMoveUp}
           disabled={index === 0}
           className="p-0.5 text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed"
-          title="Move up"
+          title="Mover para cima"
         >
           <ChevronUp className="h-4 w-4" />
         </button>
@@ -68,7 +68,7 @@ function ProviderItem({
           onClick={onMoveDown}
           disabled={index === total - 1}
           className="p-0.5 text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed"
-          title="Move down"
+          title="Mover para baixo"
         >
           <ChevronDown className="h-4 w-4" />
         </button>
@@ -79,7 +79,7 @@ function ProviderItem({
         <span className="text-foreground font-medium">{info.name}</span>
       </div>
 
-      <div className="text-sm text-muted-foreground">Priority {index + 1}</div>
+      <div className="text-sm text-muted-foreground">Prioridade {index + 1}</div>
     </div>
   );
 }
@@ -111,7 +111,7 @@ function DeviceTypeItem({
           onClick={onMoveUp}
           disabled={index === 0}
           className="p-0.5 text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed"
-          title="Move up"
+          title="Mover para cima"
         >
           <ChevronUp className="h-4 w-4" />
         </button>
@@ -119,7 +119,7 @@ function DeviceTypeItem({
           onClick={onMoveDown}
           disabled={index === total - 1}
           className="p-0.5 text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed"
-          title="Move down"
+          title="Mover para baixo"
         >
           <ChevronDown className="h-4 w-4" />
         </button>
@@ -130,7 +130,7 @@ function DeviceTypeItem({
         <span className="text-foreground font-medium">{info.name}</span>
       </div>
 
-      <div className="text-sm text-muted-foreground">Priority {index + 1}</div>
+      <div className="text-sm text-muted-foreground">Prioridade {index + 1}</div>
     </div>
   );
 }
@@ -286,10 +286,10 @@ export function PrioritiesTab() {
     return (
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-12 text-center">
         <p className="text-muted-foreground mb-4">
-          Failed to load provider priorities
+          Falha ao carregar as prioridades de provedores
         </p>
         <Button variant="outline" onClick={() => refetch()}>
-          Retry
+          Tentar novamente
         </Button>
       </div>
     );
@@ -300,11 +300,11 @@ export function PrioritiesTab() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-medium text-foreground">
-            Provider Priorities
+            Prioridades de provedores
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Use arrows to reorder which data providers take priority when data
-            overlaps
+            Use as setas para reordenar quais provedores de dados têm prioridade
+            quando os dados se sobrepõem
           </p>
         </div>
         {hasChanges && (
@@ -312,12 +312,12 @@ export function PrioritiesTab() {
             {updateMutation.isPending ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Saving...
+                Salvando...
               </>
             ) : (
               <>
                 <CheckCircle2 className="h-4 w-4" />
-                Save Changes
+                Salvar alterações
               </>
             )}
           </Button>
@@ -327,19 +327,19 @@ export function PrioritiesTab() {
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
         <div className="px-6 py-4 border-b border-border/60">
           <h3 className="text-sm font-medium text-foreground">
-            Priority Order
+            Ordem de prioridade
           </h3>
           <p className="text-xs text-muted-foreground mt-1">
-            Higher priority providers are used when multiple sources have the
-            same data
+            Provedores de maior prioridade são usados quando várias fontes têm
+            os mesmos dados
           </p>
         </div>
 
         <div className="p-4 space-y-2">
           {localOrder.length === 0 ? (
             <p className="px-4 py-8 text-sm text-muted-foreground text-center">
-              Providers will appear here as soon as their data starts flowing
-              in.
+              Os provedores aparecerão aqui assim que seus dados começarem a
+              chegar.
             </p>
           ) : (
             localOrder.map((provider, index) => (
@@ -358,18 +358,20 @@ export function PrioritiesTab() {
 
       <div className="bg-muted/30 border border-border/50 rounded-lg p-4">
         <h4 className="text-sm font-medium text-foreground/90 mb-2">
-          How priorities work
+          Como as prioridades funcionam
         </h4>
         <ul className="text-xs text-muted-foreground space-y-1">
           <li>
-            • When data from multiple providers overlaps in time, the higher
-            priority provider's data is shown
+            • Quando dados de vários provedores se sobrepõem no tempo, os dados
+            do provedor de maior prioridade são exibidos
           </li>
           <li>
-            • Within the same provider, watch data is preferred over phone data
+            • Dentro do mesmo provedor, os dados do relógio são preferidos aos do
+            celular
           </li>
           <li>
-            • Users can still disable specific data sources from their profile
+            • Os pacientes ainda podem desativar fontes de dados específicas em
+            seu perfil
           </li>
         </ul>
       </div>
@@ -378,11 +380,11 @@ export function PrioritiesTab() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-medium text-foreground">
-            Device Type Priorities
+            Prioridades por tipo de dispositivo
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Set which device types are preferred when the same provider has data
-            from multiple devices
+            Defina quais tipos de dispositivo são preferidos quando o mesmo
+            provedor tem dados de vários dispositivos
           </p>
         </div>
         {hasDeviceChanges && (
@@ -393,12 +395,12 @@ export function PrioritiesTab() {
             {updateDeviceMutation.isPending ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Saving...
+                Salvando...
               </>
             ) : (
               <>
                 <CheckCircle2 className="h-4 w-4" />
-                Save Changes
+                Salvar alterações
               </>
             )}
           </Button>
@@ -414,21 +416,21 @@ export function PrioritiesTab() {
       ) : deviceError ? (
         <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-12 text-center">
           <p className="text-muted-foreground mb-4">
-            Failed to load device type priorities
+            Falha ao carregar as prioridades por tipo de dispositivo
           </p>
           <Button variant="outline" onClick={() => refetchDevices()}>
-            Retry
+            Tentar novamente
           </Button>
         </div>
       ) : (
         <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
           <div className="px-6 py-4 border-b border-border/60">
             <h3 className="text-sm font-medium text-foreground">
-              Device Type Order
+              Ordem dos tipos de dispositivo
             </h3>
             <p className="text-xs text-muted-foreground mt-1">
-              Higher priority device types are preferred within the same
-              provider
+              Tipos de dispositivo de maior prioridade são preferidos dentro do
+              mesmo provedor
             </p>
           </div>
 

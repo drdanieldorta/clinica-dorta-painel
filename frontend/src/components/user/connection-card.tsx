@@ -79,9 +79,9 @@ function ActiveSyncPanel({ event }: { event: SyncStatusEvent }) {
   const sourceLabel = SOURCE_LABELS[event.source] ?? event.source;
   const itemsLabel =
     event.items_total !== null && event.items_processed !== null
-      ? `${event.items_processed} / ${event.items_total} items`
+      ? `${event.items_processed} / ${event.items_total} itens`
       : event.items_processed !== null
-        ? `${event.items_processed} items`
+        ? `${event.items_processed} itens`
         : null;
 
   return (
@@ -177,7 +177,7 @@ function SyncRunRow({ run }: { run: SyncRunSummary }) {
                 <span className="tabular-nums">
                   {run.items_processed}
                   {run.items_total !== null ? ` / ${run.items_total}` : ''}{' '}
-                  items
+                  itens
                 </span>
               </>
             )}
@@ -309,21 +309,21 @@ export function ConnectionCard({
         return (
           <Badge variant="success" className="flex items-center gap-1">
             <CheckCircle2 className="h-3 w-3 text-green-400" />
-            Active
+            Ativo
           </Badge>
         );
       case 'revoked':
         return (
           <Badge variant="destructive" className="flex items-center gap-1">
             <XCircle className="h-3 w-3 text-[hsl(var(--destructive-muted))]" />
-            Revoked
+            Revogado
           </Badge>
         );
       case 'expired':
         return (
           <Badge variant="warning" className="flex items-center gap-1">
             <TriangleAlert className="h-3 w-3 text-orange-400" />
-            Expired
+            Expirado
           </Badge>
         );
       default:
@@ -345,12 +345,12 @@ export function ConnectionCard({
                 {connection.provider}
               </h3>
               <p className="text-sm text-muted-foreground mt-0.5">
-                Last live sync:{' '}
+                Última sincronização ao vivo:{' '}
                 {connection.last_synced_at
                   ? formatDistanceToNow(new Date(connection.last_synced_at), {
                       addSuffix: true,
                     })
-                  : 'Never'}
+                  : 'Nunca'}
               </p>
               {(connection.live_sync_mode || scopeItems.length > 0) && (
                 <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -363,14 +363,14 @@ export function ConnectionCard({
                     ) : (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-muted text-muted-foreground border border-border">
                         <Timer className="h-3 w-3" />
-                        Periodic pull
+                        Coleta periódica
                       </span>
                     ))}
                   {scopeItems.length > 0 && (
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-muted/60 text-muted-foreground border border-border/60 cursor-default hover:bg-muted hover:text-foreground hover:border-border transition-colors">
-                          {scopeItems.length} scope
+                          {scopeItems.length} escopo
                           {scopeItems.length !== 1 ? 's' : ''}
                         </span>
                       </TooltipTrigger>
@@ -382,7 +382,7 @@ export function ConnectionCard({
                         className="max-w-xs bg-zinc-900 border border-zinc-700 shadow-xl"
                       >
                         <p className="text-[10px] font-medium text-zinc-500 mb-1.5 uppercase tracking-wide">
-                          Granted permissions
+                          Permissões concedidas
                         </p>
                         <div className="flex flex-wrap gap-1">
                           {scopeItems.map((s) => (
@@ -405,7 +405,7 @@ export function ConnectionCard({
                         <TooltipTrigger asChild>
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 cursor-default">
                             <Link2 className="h-3 w-3" />
-                            {connection.linked_user_ids.length} linked
+                            {connection.linked_user_ids.length} vinculados
                           </span>
                         </TooltipTrigger>
                         <TooltipContent
@@ -416,7 +416,7 @@ export function ConnectionCard({
                           className="max-w-xs bg-zinc-900 border border-zinc-700 shadow-xl"
                         >
                           <p className="text-[10px] font-medium text-zinc-500 mb-1.5 uppercase tracking-wide">
-                            Other linked OW accounts
+                            Outras contas OW vinculadas
                           </p>
                           <div className="flex flex-wrap gap-1">
                             {connection.linked_user_ids.map((uid) => (
@@ -453,7 +453,7 @@ export function ConnectionCard({
                     onClick={() => setShowDisconnectDialog(true)}
                   >
                     <Unlink className="mr-2 h-4 w-4" />
-                    Disconnect
+                    Desconectar
                   </DropdownMenuItem>
                 )}
               </DropdownMenuContent>
@@ -465,17 +465,17 @@ export function ConnectionCard({
               <AlertDialogContent>
                 <AlertDialogHeader>
                   <AlertDialogTitle>
-                    Disconnect {connection.provider}?
+                    Desconectar {connection.provider}?
                   </AlertDialogTitle>
                   <AlertDialogDescription>
-                    This will revoke the connection. The user will need to
-                    reconnect to {connection.provider} to resume data syncing.
+                    Isso revogará a conexão. O paciente precisará reconectar ao
+                    {' '}{connection.provider} para retomar a sincronização de dados.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
                   <AlertDialogAction onClick={() => disconnectProvider()}>
-                    Disconnect
+                    Desconectar
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
@@ -493,17 +493,17 @@ export function ConnectionCard({
                 <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
                 {isRetryPhase && backfillStatus.retry_type ? (
                   <span className="text-sm text-muted-foreground">
-                    Retrying {formatTypeName(backfillStatus.retry_type)}{' '}
+                    Tentando novamente {formatTypeName(backfillStatus.retry_type)}{' '}
                     {backfillStatus.retry_window !== null && (
-                      <span>(window {backfillStatus.retry_window + 1})...</span>
+                      <span>(janela {backfillStatus.retry_window + 1})...</span>
                     )}
                   </span>
                 ) : (
                   <span className="text-sm text-muted-foreground">
-                    Fetching historical data...{' '}
+                    Buscando dados históricos...{' '}
                     <span className="font-medium">
-                      {backfillStatus.current_window} of{' '}
-                      {backfillStatus.total_windows} windows complete
+                      {backfillStatus.current_window} de{' '}
+                      {backfillStatus.total_windows} janelas concluídas
                     </span>
                   </span>
                 )}
@@ -516,7 +516,7 @@ export function ConnectionCard({
                 disabled={isCancelling}
               >
                 <XCircle className="h-3 w-3 mr-1" />
-                Cancel
+                Cancelar
               </Button>
             </div>
             {/* Progress bar */}
@@ -531,7 +531,7 @@ export function ConnectionCard({
             {/* Attempt counter */}
             {backfillStatus.attempt_count > 0 && (
               <span className="text-xs text-muted-foreground">
-                Attempt {backfillStatus.attempt_count} of{' '}
+                Tentativa {backfillStatus.attempt_count} de{' '}
                 {backfillStatus.max_attempts}
               </span>
             )}
@@ -543,7 +543,7 @@ export function ConnectionCard({
           <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg border">
             <XCircle className="h-4 w-4 text-muted-foreground" />
             <span className="text-sm text-muted-foreground">
-              Backfill cancelled
+              Preenchimento de histórico cancelado
             </span>
           </div>
         )}
@@ -553,8 +553,8 @@ export function ConnectionCard({
           <div className="flex items-center gap-2 p-3 bg-destructive/10 rounded-lg border border-destructive/20">
             <XCircle className="h-4 w-4 text-destructive" />
             <span className="text-sm text-destructive">
-              Backfill failed after {backfillStatus?.max_attempts} attempts.
-              Please disconnect and reconnect your Garmin.
+              O preenchimento de histórico falhou após {backfillStatus?.max_attempts} tentativas.
+              Desconecte e reconecte seu Garmin.
             </span>
           </div>
         )}
@@ -565,7 +565,7 @@ export function ConnectionCard({
           !isPermanentlyFailed && (
             <div className="space-y-2 p-3 bg-[hsl(var(--warning-muted)/0.1)] rounded-lg border border-[hsl(var(--warning-muted)/0.2)]">
               <p className="text-sm font-medium text-[hsl(var(--warning-muted))] dark:text-[hsl(var(--warning-muted))]">
-                Some data types timed out:
+                Alguns tipos de dados expiraram:
               </p>
               <div className="space-y-1.5">
                 {timedOutTypes.map(({ type, timedOutCount }) => (
@@ -578,7 +578,7 @@ export function ConnectionCard({
                         {formatTypeName(type)}
                       </span>
                       <p className="text-xs text-muted-foreground">
-                        Timed out in {timedOutCount} window
+                        Expirou em {timedOutCount} janela
                         {timedOutCount > 1 ? 's' : ''}
                       </p>
                     </div>
@@ -590,7 +590,7 @@ export function ConnectionCard({
                       disabled={isRetrying}
                     >
                       <RotateCcw className="h-3 w-3 mr-1" />
-                      Retry
+                      Tentar novamente
                     </Button>
                   </div>
                 ))}
@@ -604,7 +604,7 @@ export function ConnectionCard({
           !isPermanentlyFailed && (
             <div className="space-y-2 p-3 bg-destructive/10 rounded-lg border border-destructive/20">
               <p className="text-sm font-medium text-destructive">
-                Some data types failed:
+                Alguns tipos de dados falharam:
               </p>
               <div className="space-y-1.5">
                 {failedTypes.map(({ type, failedCount }) => (
@@ -612,7 +612,7 @@ export function ConnectionCard({
                     <XCircle className="h-3 w-3 text-destructive mr-2" />
                     <span className="font-medium">{formatTypeName(type)}</span>
                     <span className="text-xs text-muted-foreground ml-2">
-                      Failed in {failedCount} window
+                      Falhou em {failedCount} janela
                       {failedCount > 1 ? 's' : ''}
                     </span>
                   </div>
@@ -641,12 +641,12 @@ export function ConnectionCard({
                   {isSyncingHistorical ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Starting...
+                      Iniciando...
                     </>
                   ) : (
                     <>
                       <History className="h-4 w-4" />
-                      Sync {connection.max_historical_days}-day History
+                      Sincronizar histórico de {connection.max_historical_days} dias
                     </>
                   )}
                 </Button>
@@ -669,12 +669,12 @@ export function ConnectionCard({
                         {isSyncingHistorical ? (
                           <>
                             <Loader2 className="h-4 w-4 animate-spin" />
-                            Starting...
+                            Iniciando...
                           </>
                         ) : (
                           <>
                             <History className="h-4 w-4" />
-                            Sync History
+                            Sincronizar histórico
                             <ChevronDown className="h-3 w-3 ml-auto opacity-60" />
                           </>
                         )}
@@ -682,19 +682,19 @@ export function ConnectionCard({
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onClick={() => syncHistorical(7)}>
-                        Last 7 days
+                        Últimos 7 dias
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => syncHistorical(30)}>
-                        Last 30 days
+                        Últimos 30 dias
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => syncHistorical(90)}>
-                        Last 3 months
+                        Últimos 3 meses
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => syncHistorical(180)}>
-                        Last 6 months
+                        Últimos 6 meses
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => syncHistorical(365)}>
-                        Last year
+                        Último ano
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -710,12 +710,12 @@ export function ConnectionCard({
                       {isSynchronizing ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin" />
-                          Syncing...
+                          Sincronizando...
                         </>
                       ) : (
                         <>
                           <RefreshCw className="h-4 w-4" />
-                          Force Live Sync
+                          Forçar sincronização ao vivo
                         </>
                       )}
                     </Button>
@@ -738,7 +738,7 @@ export function ConnectionCard({
             >
               <span className="flex items-center gap-1.5">
                 <History className="h-3.5 w-3.5" />
-                Last syncs ({recentRuns.length})
+                Últimas sincronizações ({recentRuns.length})
               </span>
               <ChevronDown
                 className={cn(

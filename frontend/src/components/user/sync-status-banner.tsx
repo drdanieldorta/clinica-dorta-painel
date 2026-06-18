@@ -17,22 +17,22 @@ interface SyncStatusBannerProps {
 }
 
 const STAGE_LABELS: Record<string, string> = {
-  queued: 'Queued',
-  started: 'Starting',
-  fetching: 'Fetching',
-  processing: 'Processing',
-  saving: 'Saving',
-  completed: 'Completed',
-  failed: 'Failed',
-  cancelled: 'Cancelled',
+  queued: 'Na fila',
+  started: 'Iniciando',
+  fetching: 'Buscando',
+  processing: 'Processando',
+  saving: 'Salvando',
+  completed: 'Concluído',
+  failed: 'Falhou',
+  cancelled: 'Cancelado',
 };
 
 const SOURCE_LABELS: Record<string, string> = {
-  pull: 'Live Sync',
+  pull: 'Sincronização ao vivo',
   webhook: 'Webhook',
-  sdk: 'SDK Upload',
-  backfill: 'Historical Backfill',
-  xml_import: 'XML Import',
+  sdk: 'Envio via SDK',
+  backfill: 'Preenchimento de histórico',
+  xml_import: 'Importação de XML',
 };
 
 function ProgressBar({ value }: { value: number }) {
@@ -54,7 +54,7 @@ function ActiveSyncRow({ event }: { event: SyncStatusEvent }) {
     event.items_total !== null && event.items_processed !== null
       ? `${event.items_processed} / ${event.items_total}`
       : event.items_processed !== null
-        ? `${event.items_processed} items`
+        ? `${event.items_processed} itens`
         : null;
 
   return (
@@ -118,12 +118,12 @@ function TerminalSyncRow({ event }: { event: SyncStatusEvent }) {
 
   const sourceLabel = SOURCE_LABELS[event.source] ?? event.source;
   const statusLabel = isSuccess
-    ? 'Completed'
+    ? 'Concluído'
     : isPartial
-      ? 'Completed with warnings'
+      ? 'Concluído com avisos'
       : isFailed
-        ? 'Failed'
-        : 'Cancelled';
+        ? 'Falhou'
+        : 'Cancelado';
 
   return (
     <div
@@ -147,7 +147,7 @@ function TerminalSyncRow({ event }: { event: SyncStatusEvent }) {
         </span>
         {event.items_processed !== null && (
           <span className="text-xs text-muted-foreground tabular-nums">
-            {event.items_processed} items
+            {event.items_processed} itens
           </span>
         )}
       </div>
@@ -202,8 +202,8 @@ export function SyncStatusBanner({ userId, className }: SyncStatusBannerProps) {
           )}
           <h3 className="text-sm font-semibold">
             {activeList.length > 0
-              ? `${activeList.length} sync${activeList.length === 1 ? '' : 's'} in progress`
-              : 'Recent syncs'}
+              ? `${activeList.length} sincronizaç${activeList.length === 1 ? 'ão' : 'ões'} em andamento`
+              : 'Sincronizações recentes'}
           </h3>
         </div>
         <div className="flex items-center gap-1.5">
@@ -214,10 +214,10 @@ export function SyncStatusBanner({ userId, className }: SyncStatusBannerProps) {
                 ? 'bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.6)]'
                 : 'bg-muted-foreground/40'
             )}
-            aria-label={connected ? 'Live' : 'Disconnected'}
+            aria-label={connected ? 'Ao vivo' : 'Desconectado'}
           />
           <span className="text-xs text-muted-foreground">
-            {connected ? 'Live' : 'Offline'}
+            {connected ? 'Ao vivo' : 'Offline'}
           </span>
         </div>
       </div>

@@ -94,8 +94,8 @@ interface SleepMetricDefinition {
 const SLEEP_METRICS: SleepMetricDefinition[] = [
   {
     key: 'efficiency',
-    label: 'Avg Efficiency',
-    shortLabel: 'Efficiency',
+    label: 'Eficiência Média',
+    shortLabel: 'Eficiência',
     icon: Zap,
     color: 'text-[hsl(var(--success-muted))]',
     bgColor: 'bg-[hsl(var(--success-muted)/0.1)]',
@@ -107,8 +107,8 @@ const SLEEP_METRICS: SleepMetricDefinition[] = [
   },
   {
     key: 'duration',
-    label: 'Avg Duration',
-    shortLabel: 'Duration',
+    label: 'Duração Média',
+    shortLabel: 'Duração',
     icon: Moon,
     color: 'text-indigo-400',
     bgColor: 'bg-indigo-500/10',
@@ -211,7 +211,7 @@ function SleepSessionRow({
           <div className="flex items-center gap-1">
             {session.is_nap && (
               <span className="text-[10px] font-medium px-1.5 py-0.5 bg-[hsl(var(--warning-muted)/0.15)] text-[hsl(var(--warning-muted))] rounded">
-                NAP
+                COCHILO
               </span>
             )}
             {session.source?.provider && (
@@ -244,7 +244,7 @@ function SleepSessionRow({
                     ? `${Math.round(session.efficiency_percent)}%`
                     : '-'}
                 </p>
-                <p className="text-xs text-muted-foreground">Efficiency</p>
+                <p className="text-xs text-muted-foreground">Eficiência</p>
               </div>
             </div>
 
@@ -257,7 +257,7 @@ function SleepSessionRow({
                     ? formatDuration(session.sleep_duration_seconds)
                     : '-'}
                 </p>
-                <p className="text-xs text-muted-foreground">Duration</p>
+                <p className="text-xs text-muted-foreground">Duração</p>
               </div>
             </div>
 
@@ -268,7 +268,7 @@ function SleepSessionRow({
                 <p className="text-sm font-medium text-foreground">
                   {formatDuration(session.duration_seconds)}
                 </p>
-                <p className="text-xs text-muted-foreground">Time in Bed</p>
+                <p className="text-xs text-muted-foreground">Tempo na Cama</p>
               </div>
             </div>
 
@@ -287,7 +287,7 @@ function SleepSessionRow({
                     return format(start, overnight ? 'EEE h:mm a' : 'h:mm a');
                   })()}
                 </p>
-                <p className="text-xs text-muted-foreground">Bedtime</p>
+                <p className="text-xs text-muted-foreground">Hora de Dormir</p>
               </div>
             </div>
 
@@ -298,7 +298,7 @@ function SleepSessionRow({
                 <p className="text-sm font-medium text-foreground">
                   {format(new Date(session.end_time), 'h:mm a')}
                 </p>
-                <p className="text-xs text-muted-foreground">Wake</p>
+                <p className="text-xs text-muted-foreground">Despertar</p>
               </div>
             </div>
           </div>
@@ -322,7 +322,7 @@ function SleepSessionRow({
           {/* Heart Rate During Sleep Chart */}
           <div>
             <h4 className="text-xs font-medium text-muted-foreground mb-3 uppercase tracking-wider">
-              Heart Rate During Sleep
+              Frequência Cardíaca Durante o Sono
             </h4>
             {hrLoading ? (
               <div className="h-[160px] flex items-center justify-center">
@@ -371,7 +371,7 @@ function SleepSessionRow({
               </ChartContainer>
             ) : (
               <p className="text-xs text-muted-foreground text-center py-4">
-                No heart rate data available for this session
+                Sem dados de frequência cardíaca para esta sessão
               </p>
             )}
           </div>
@@ -429,7 +429,7 @@ function SleepSessionRow({
               className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-[hsl(var(--destructive-muted))] transition-colors"
             >
               <Trash2 className="h-3.5 w-3.5" />
-              Delete sleep session
+              Excluir sessão de sono
             </button>
           </div>
         </div>
@@ -437,8 +437,8 @@ function SleepSessionRow({
 
       <EventDeleteDialog
         open={showDelete}
-        title="Delete sleep session?"
-        description="This sleep session and all associated data (stages, scores) will be permanently removed. This cannot be undone."
+        title="Excluir sessão de sono?"
+        description="Esta sessão de sono e todos os dados associados (estágios, pontuações) serão removidos permanentemente. Esta ação não pode ser desfeita."
         isPending={deleteSleep.isPending}
         onClose={() => setShowDelete(false)}
         onConfirm={() =>
@@ -580,7 +580,7 @@ export function SleepSection({
       {/* Summary Section */}
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
         <SectionHeader
-          title="Sleep Summary"
+          title="Resumo de Sono"
           dateRange={dateRange}
           onDateRangeChange={onDateRangeChange}
         />
@@ -590,7 +590,7 @@ export function SleepSection({
             <SleepSectionSkeleton />
           ) : !stats ? (
             <p className="text-sm text-muted-foreground text-center py-4">
-              No sleep data in this period
+              Sem dados de sono neste período
             </p>
           ) : (
             <div className="space-y-6">
@@ -602,7 +602,7 @@ export function SleepSection({
                   iconColor="text-purple-400"
                   iconBgColor="bg-purple-500/10"
                   value={String(stats.nightsTracked)}
-                  label="Nights Tracked"
+                  label="Noites Monitoradas"
                 />
 
                 {/* Clickable Metric Cards */}
@@ -627,7 +627,7 @@ export function SleepSection({
                   iconColor="text-sky-400"
                   iconBgColor="bg-sky-500/10"
                   value={formatBedtime(stats.avgBedtime)}
-                  label="Avg Bedtime"
+                  label="Hora Média de Dormir"
                 />
               </div>
 
@@ -635,7 +635,7 @@ export function SleepSection({
               {chartData.length > 1 && (
                 <div className="pt-4 border-t border-border/60">
                   <h4 className="text-sm font-medium text-foreground mb-4">
-                    Daily {currentMetric.shortLabel}
+                    {currentMetric.shortLabel} por Dia
                   </h4>
                   <ChartContainer
                     config={{
@@ -697,7 +697,7 @@ export function SleepSection({
               {stats.stages && stats.stagesTotal > 0 && (
                 <div className="p-4 border border-border/60 rounded-lg bg-card/30">
                   <h4 className="text-xs font-medium text-muted-foreground mb-4 uppercase tracking-wider">
-                    Average Sleep Stages
+                    Estágios Médios de Sono
                   </h4>
                   <div className="space-y-4">
                     {/* Visual bar - reusing SleepStagesBar component */}
@@ -741,11 +741,11 @@ export function SleepSection({
       {/* Sleep Sessions Section */}
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
         <SectionHeader
-          title="Sleep Sessions"
+          title="Sessões de Sono"
           rightContent={
             !sessionsLoading && hasData ? (
               <span className="text-xs text-muted-foreground">
-                Page {pagination.currentPage}
+                Página {pagination.currentPage}
               </span>
             ) : undefined
           }
@@ -756,7 +756,7 @@ export function SleepSection({
             <SessionsListSkeleton />
           ) : displayedSessions.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-8">
-              No sleep sessions available
+              Nenhuma sessão de sono disponível
             </p>
           ) : (
             <div className="space-y-4">

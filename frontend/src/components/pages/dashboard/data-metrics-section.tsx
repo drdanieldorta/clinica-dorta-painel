@@ -92,9 +92,9 @@ function WorkoutCard({
 }
 
 const TABS = [
-  { value: 'coverage', label: 'Coverage', icon: Link2 },
-  { value: 'series', label: 'Series types', icon: BarChart3 },
-  { value: 'workouts', label: 'Workout types', icon: Dumbbell },
+  { value: 'coverage', label: 'Cobertura', icon: Link2 },
+  { value: 'series', label: 'Tipos de série', icon: BarChart3 },
+  { value: 'workouts', label: 'Tipos de treino', icon: Dumbbell },
 ] as const;
 
 type Tab = (typeof TABS)[number]['value'];
@@ -135,7 +135,7 @@ export function DataMetricsSection({
       <div className="flex items-center gap-3 border-b border-border/60 px-4 py-2">
         <div
           role="tablist"
-          aria-label="Data metrics"
+          aria-label="Métricas de dados"
           className="relative flex flex-1 rounded-lg bg-foreground/5 p-1"
         >
           <span
@@ -187,7 +187,7 @@ export function DataMetricsSection({
             {/* Header */}
             <div className="flex items-baseline justify-between">
               <span className="text-sm font-semibold text-foreground">
-                Active connections
+                Conexões ativas
               </span>
               <span className="font-mono text-2xl font-bold leading-none text-foreground">
                 {coveredPct}
@@ -199,7 +199,7 @@ export function DataMetricsSection({
 
             {totalUsers === 0 ? (
               <p className="py-4 text-center text-sm text-muted-foreground">
-                No users yet
+                Nenhum paciente ainda
               </p>
             ) : (
               <>
@@ -241,14 +241,14 @@ export function DataMetricsSection({
                     <span className="font-mono font-semibold text-foreground">
                       {connectionsCoverage.users_with_active.toLocaleString()}
                     </span>{' '}
-                    connected
+                    conectados
                   </span>
                   <span className="flex items-center gap-1.5">
                     <span className="inline-block h-0 w-0 border-l-[6px] border-r-[6px] border-b-[8px] border-l-transparent border-r-transparent border-b-[hsl(var(--primary)/0.8)]" />
                     <span className="font-mono font-semibold text-foreground">
                       {connectionsCoverage.users_with_multi_active.toLocaleString()}
                     </span>{' '}
-                    multiple connections
+                    múltiplas conexões
                   </span>
                   <span className="flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-[hsl(var(--destructive-muted))]" />
@@ -257,7 +257,7 @@ export function DataMetricsSection({
                         totalUsers - connectionsCoverage.users_with_active
                       ).toLocaleString()}
                     </span>{' '}
-                    not connected
+                    não conectados
                   </span>
                 </div>
               </>
@@ -267,7 +267,7 @@ export function DataMetricsSection({
             {connectionsCoverage.top_providers.length > 0 && (
               <div className="space-y-2 border-t border-border/50 pt-4">
                 <p className="text-sm font-semibold text-foreground">
-                  Top providers
+                  Principais provedores
                 </p>
                 <div className="grid grid-cols-3 gap-2">
                   {connectionsCoverage.top_providers.map(
@@ -281,7 +281,7 @@ export function DataMetricsSection({
                           {count.toLocaleString()}
                         </p>
                         <p className="text-[10px] leading-none text-muted-foreground">
-                          connections
+                          conexões
                         </p>
                       </div>
                     )
@@ -311,7 +311,7 @@ export function DataMetricsSection({
               </div>
             ) : (
               <p className="py-8 text-center text-sm text-muted-foreground">
-                No data available
+                Sem dados disponíveis
               </p>
             )}
           </div>
@@ -336,7 +336,7 @@ export function DataMetricsSection({
               </div>
             ) : (
               <p className="py-8 text-center text-sm text-muted-foreground">
-                No data available
+                Sem dados disponíveis
               </p>
             )}
           </div>

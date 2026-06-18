@@ -79,12 +79,12 @@ function WebhookDetailPage() {
         <Link to={ROUTES.webhooks}>
           <Button variant="ghost" size="sm" className="mb-4">
             <ArrowLeft className="h-4 w-4" />
-            Back
+            Voltar
           </Button>
         </Link>
         <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-8 text-center">
           <p className="text-muted-foreground">
-            Webhook not found or failed to load.
+            Webhook não encontrado ou falha ao carregar.
           </p>
         </div>
       </div>
@@ -98,14 +98,14 @@ function WebhookDetailPage() {
       <Link to={ROUTES.webhooks}>
         <Button variant="ghost" size="sm" className="mb-4 -ml-2">
           <ArrowLeft className="h-4 w-4" />
-          Back to webhooks
+          Voltar para webhooks
         </Button>
       </Link>
 
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
         <div className="min-w-0">
           <h1 className="text-xl font-medium text-foreground truncate">
-            {ep.description || 'Webhook endpoint'}
+            {ep.description || 'Endpoint de webhook'}
           </h1>
           <code className="font-mono text-xs text-muted-foreground break-all">
             {ep.url}
@@ -114,7 +114,7 @@ function WebhookDetailPage() {
         <div className="flex gap-2 shrink-0">
           <Button variant="outline" onClick={() => setIsTestOpen(true)}>
             <Send className="h-4 w-4" />
-            Send test
+            Enviar teste
           </Button>
           <Button
             variant="outline"
@@ -122,7 +122,7 @@ function WebhookDetailPage() {
             onClick={() => setIsDeleteOpen(true)}
           >
             <Trash2 className="h-4 w-4" />
-            Delete
+            Excluir
           </Button>
         </div>
       </div>
@@ -132,14 +132,14 @@ function WebhookDetailPage() {
         onValueChange={(v) => setTab(v as 'overview' | 'deliveries')}
       >
         <TabsList>
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="deliveries">Deliveries</TabsTrigger>
+          <TabsTrigger value="overview">Visão geral</TabsTrigger>
+          <TabsTrigger value="deliveries">Entregas</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="space-y-6">
           <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-5 space-y-3">
             <p className="text-[10px] uppercase tracking-wide text-muted-foreground font-medium">
-              Endpoint ID
+              ID do endpoint
             </p>
             <div className="flex items-center gap-2">
               <code className="font-mono text-xs text-foreground/90 flex-1 break-all">
@@ -151,7 +151,7 @@ function WebhookDetailPage() {
                 className="shrink-0 h-7 w-7 p-0 text-muted-foreground hover:text-foreground/90"
                 onClick={() => {
                   navigator.clipboard.writeText(ep.id);
-                  toast.success('Endpoint ID copied');
+                  toast.success('ID do endpoint copiado');
                 }}
               >
                 <Copy className="h-3.5 w-3.5" />
@@ -161,11 +161,11 @@ function WebhookDetailPage() {
 
           <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-5">
             <h3 className="text-sm font-medium text-foreground mb-4">
-              Configuration
+              Configuração
             </h3>
             <WebhookForm
               initial={ep}
-              submitLabel="Save changes"
+              submitLabel="Salvar alterações"
               isSubmitting={update.isPending}
               onSubmit={(data) =>
                 update.mutate({
@@ -226,11 +226,11 @@ function WebhookDetailPage() {
 }
 
 const STATUS_OPTIONS = [
-  { label: 'All statuses', value: '' },
-  { label: 'Success', value: '0' },
-  { label: 'Pending', value: '1' },
-  { label: 'Failed', value: '2' },
-  { label: 'Sending', value: '3' },
+  { label: 'Todos os status', value: '' },
+  { label: 'Sucesso', value: '0' },
+  { label: 'Pendente', value: '1' },
+  { label: 'Falhou', value: '2' },
+  { label: 'Enviando', value: '3' },
 ];
 
 const LIMIT_OPTIONS = [25, 50, 100, 250];
@@ -300,7 +300,7 @@ function DeliveriesFilters({
       >
         {LIMIT_OPTIONS.map((n) => (
           <option key={n} value={n}>
-            {n} per page
+            {n} por página
           </option>
         ))}
       </select>
@@ -314,10 +314,10 @@ function DeliveriesFilters({
         >
           {selected.size > 0 ? (
             <span className="text-indigo-400">
-              {selected.size} event type{selected.size > 1 ? 's' : ''}
+              {selected.size} tipo{selected.size > 1 ? 's' : ''} de evento
             </span>
           ) : (
-            'All event types'
+            'Todos os tipos de evento'
           )}
           <ChevronDown className="h-3 w-3 text-muted-foreground" />
         </button>
@@ -326,7 +326,7 @@ function DeliveriesFilters({
           <div className="absolute z-20 top-full mt-1 left-0 w-72 bg-card border border-border rounded-lg shadow-xl overflow-hidden">
             <div className="flex items-center justify-between px-3 py-2 border-b border-border/60">
               <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                Filter by event type
+                Filtrar por tipo de evento
               </span>
               {selected.size > 0 && (
                 <button
@@ -334,14 +334,14 @@ function DeliveriesFilters({
                   onClick={clearEventTypes}
                   className="text-[10px] text-muted-foreground hover:text-foreground/90"
                 >
-                  Clear all
+                  Limpar tudo
                 </button>
               )}
             </div>
             <div className="max-h-72 overflow-y-auto">
               {eventTypes.isLoading ? (
                 <p className="text-xs text-muted-foreground px-3 py-4">
-                  Loading…
+                  Carregando…
                 </p>
               ) : (
                 eventTypes.data?.map((et) => (
@@ -404,7 +404,7 @@ function DeliveriesPagination({
         onClick={onPrev}
         disabled={!hasPrev || isLoading}
       >
-        Previous
+        Anterior
       </Button>
       <Button
         variant="outline"
@@ -412,7 +412,7 @@ function DeliveriesPagination({
         onClick={onNext}
         disabled={!hasNext || isLoading}
       >
-        Next
+        Próxima
       </Button>
     </div>
   );

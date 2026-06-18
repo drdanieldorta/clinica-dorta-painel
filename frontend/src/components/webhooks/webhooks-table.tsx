@@ -27,11 +27,13 @@ export function WebhooksTable({ data, onDelete }: WebhooksTableProps) {
         <TableHeader>
           <TableRow className="border-border/60 hover:bg-transparent">
             <TableHead className="text-muted-foreground">URL</TableHead>
-            <TableHead className="text-muted-foreground">Description</TableHead>
-            <TableHead className="text-muted-foreground">Events</TableHead>
-            <TableHead className="text-muted-foreground">User filter</TableHead>
+            <TableHead className="text-muted-foreground">Descrição</TableHead>
+            <TableHead className="text-muted-foreground">Eventos</TableHead>
+            <TableHead className="text-muted-foreground">
+              Filtro por paciente
+            </TableHead>
             <TableHead className="text-muted-foreground text-right">
-              Actions
+              Ações
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -82,7 +84,7 @@ export function WebhooksTable({ data, onDelete }: WebhooksTableProps) {
                       variant="outline"
                       className="border-border text-muted-foreground text-[10px]"
                     >
-                      All events
+                      Todos os eventos
                     </Badge>
                   )}
                 </TableCell>
@@ -93,7 +95,7 @@ export function WebhooksTable({ data, onDelete }: WebhooksTableProps) {
                     </code>
                   ) : (
                     <span className="text-xs text-muted-foreground/70">
-                      All users
+                      Todos os pacientes
                     </span>
                   )}
                 </TableCell>
@@ -105,7 +107,7 @@ export function WebhooksTable({ data, onDelete }: WebhooksTableProps) {
                     variant="ghost"
                     size="sm"
                     onClick={() => onDelete(endpoint.id)}
-                    title="Delete"
+                    title="Excluir"
                     className="text-muted-foreground hover:text-[hsl(var(--destructive-muted))]"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -119,7 +121,7 @@ export function WebhooksTable({ data, onDelete }: WebhooksTableProps) {
       {data.length === 0 && (
         <div className="p-12 text-center">
           <p className="text-sm text-muted-foreground">
-            No webhooks configured.
+            Nenhum webhook configurado.
           </p>
         </div>
       )}

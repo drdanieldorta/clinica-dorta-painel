@@ -56,11 +56,11 @@ export function ProviderItem({
               </h4>
               {isEnabledInBackend ? (
                 <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-500/20 text-green-400">
-                  Enabled
+                  Ativado
                 </span>
               ) : (
                 <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-muted text-muted-foreground">
-                  Disabled
+                  Desativado
                 </span>
               )}
             </div>
@@ -71,7 +71,7 @@ export function ProviderItem({
                 <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-card border border-border/60">
                   {(
                     [
-                      { mode: 'pull', label: 'Periodic pull', Icon: Timer },
+                      { mode: 'pull', label: 'Busca periódica', Icon: Timer },
                       { mode: 'webhook', label: 'Webhook', Icon: Zap },
                     ] as const
                   ).map(({ mode, label, Icon }) => (
@@ -100,12 +100,12 @@ export function ProviderItem({
                   {currentMode === 'webhook' ? (
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                       <Zap className="h-3 w-3" />
-                      Webhook only
+                      Apenas webhook
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-muted text-muted-foreground border border-border">
                       <Timer className="h-3 w-3" />
-                      Periodic pull only
+                      Apenas busca periódica
                     </span>
                   )}
                 </div>
@@ -118,7 +118,7 @@ export function ProviderItem({
           <Switch
             checked={localToggleState}
             onCheckedChange={onToggle}
-            aria-label={`Toggle ${provider.name} provider`}
+            aria-label={`Alternar provedor ${provider.name}`}
           />
         </div>
       </div>

@@ -17,12 +17,12 @@ import { Button } from '@/components/ui/button';
 
 const menuItems = [
   {
-    title: 'Dashboard',
+    title: 'Painel',
     url: ROUTES.dashboard,
     icon: Home,
   },
   {
-    title: 'Users',
+    title: 'Pacientes',
     url: ROUTES.users,
     icon: Users,
   },
@@ -33,17 +33,17 @@ const menuItems = [
     badge: 'Beta',
   },
   {
-    title: 'Syncs',
+    title: 'Sincronizações',
     url: ROUTES.syncs,
     icon: RefreshCw,
   },
   {
-    title: 'Settings',
+    title: 'Configurações',
     url: ROUTES.settings,
     icon: Settings,
   },
   {
-    title: 'Documentation',
+    title: 'Documentação',
     url: 'https://openwearables.io/docs',
     icon: FileText,
     external: true,
@@ -122,7 +122,7 @@ export function SimpleSidebar() {
           className="w-full justify-start gap-3 px-3 text-muted-foreground hover:text-[hsl(var(--destructive-muted))]"
         >
           <LogOut className="h-4 w-4" />
-          {isLoggingOut ? 'Logging out...' : 'Logout'}
+          {isLoggingOut ? 'Saindo...' : 'Sair'}
         </Button>
         <p className="px-3 text-[11px] text-muted-foreground/50 select-none">
           v{__APP_VERSION__}

@@ -33,29 +33,29 @@ const PHASE_STYLES: Record<
   menstruation: {
     bg: 'bg-rose-500/20',
     text: 'text-rose-400',
-    label: 'Menstruation',
+    label: 'Menstruação',
   },
   follicular: {
     bg: 'bg-violet-500/20',
     text: 'text-violet-400',
-    label: 'Follicular',
+    label: 'Folicular',
   },
   ovulation: {
     bg: 'bg-amber-500/20',
     text: 'text-amber-400',
-    label: 'Ovulation',
+    label: 'Ovulação',
   },
-  luteal: { bg: 'bg-blue-500/20', text: 'text-blue-400', label: 'Luteal' },
+  luteal: { bg: 'bg-blue-500/20', text: 'text-blue-400', label: 'Lútea' },
   pregnancy: {
     bg: 'bg-pink-500/20',
     text: 'text-pink-400',
-    label: 'Pregnancy',
+    label: 'Gravidez',
   },
 };
 
 function phaseStyle(phaseType: string | null) {
   if (!phaseType)
-    return { bg: 'bg-zinc-500/20', text: 'text-zinc-400', label: 'Unknown' };
+    return { bg: 'bg-zinc-500/20', text: 'text-zinc-400', label: 'Desconhecida' };
   return (
     PHASE_STYLES[phaseType.toLowerCase()] ?? {
       bg: 'bg-zinc-500/20',
@@ -92,20 +92,20 @@ function CycleCard({
         {/* Cycle index + date */}
         <div className="w-44 shrink-0">
           <p className="text-sm text-foreground">
-            First day: {format(new Date(record.start_time), 'MMM d, yyyy')}
+            Primeiro dia: {format(new Date(record.start_time), 'MMM d, yyyy')}
           </p>
           <p className="text-sm text-foreground">
-            Last day: {format(new Date(record.end_time), 'MMM d, yyyy')}
+            Último dia: {format(new Date(record.end_time), 'MMM d, yyyy')}
           </p>
         </div>
 
         {/* Phase */}
         <div className="w-32 shrink-0">
-          <p className="text-xs text-muted-foreground mb-0.5">Cycle phase</p>
+          <p className="text-xs text-muted-foreground mb-0.5">Fase do ciclo</p>
           <div className="flex items-center gap-1.5">
             <PhaseBadge phaseType={record.current_phase_type} />
             {record.is_predicted_cycle && (
-              <span className="text-xs text-muted-foreground">predicted</span>
+              <span className="text-xs text-muted-foreground">previsto</span>
             )}
           </div>
         </div>
@@ -114,7 +114,7 @@ function CycleCard({
         <div className="flex gap-40 flex-1 text-sm">
           {record.day_in_cycle !== null && (
             <div>
-              <p className="text-xs text-muted-foreground">Cycle day</p>
+              <p className="text-xs text-muted-foreground">Dia do ciclo</p>
               <p className="font-medium text-foreground">
                 {record.day_in_cycle}
               </p>
@@ -122,7 +122,7 @@ function CycleCard({
           )}
           {record.cycle_length !== null && (
             <div>
-              <p className="text-xs text-muted-foreground">Cycle length</p>
+              <p className="text-xs text-muted-foreground">Duração do ciclo</p>
               <p className="font-medium text-foreground">
                 {record.cycle_length}d
               </p>
@@ -130,7 +130,7 @@ function CycleCard({
           )}
           {record.period_length !== null && (
             <div>
-              <p className="text-xs text-muted-foreground">Period length</p>
+              <p className="text-xs text-muted-foreground">Duração do período</p>
               <p className="font-medium text-foreground">
                 {record.period_length}d
               </p>
@@ -138,18 +138,18 @@ function CycleCard({
           )}
           {record.days_until_next_phase !== null && (
             <div>
-              <p className="text-xs text-muted-foreground">Next phase</p>
+              <p className="text-xs text-muted-foreground">Próxima fase</p>
               <p className="font-medium text-foreground">
-                in {record.days_until_next_phase}d
+                em {record.days_until_next_phase}d
               </p>
             </div>
           )}
           {record.fertile_window_start !== null &&
             record.length_of_fertile_window !== null && (
               <div>
-                <p className="text-xs text-muted-foreground">Fertile window</p>
+                <p className="text-xs text-muted-foreground">Janela fértil</p>
                 <p className="font-medium text-foreground">
-                  day {record.fertile_window_start}–
+                  dia {record.fertile_window_start}–
                   {record.fertile_window_start +
                     record.length_of_fertile_window -
                     1}
@@ -164,7 +164,7 @@ function CycleCard({
           <button
             onClick={() => setShowDelete(true)}
             className="p-1.5 rounded text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors opacity-0 group-hover:opacity-100"
-            aria-label="Delete record"
+            aria-label="Excluir registro"
           >
             <Trash2 className="h-3.5 w-3.5" />
           </button>
@@ -176,8 +176,8 @@ function CycleCard({
         onClose={() => setShowDelete(false)}
         onConfirm={() => deleteRecord.mutate(record.id)}
         isPending={deleteRecord.isPending}
-        title="Delete Cycle Record"
-        description="This will permanently remove this menstrual cycle record."
+        title="Excluir registro de ciclo"
+        description="Isto removerá permanentemente este registro de ciclo menstrual."
       />
     </>
   );
@@ -211,7 +211,7 @@ export function WomensHealthSection({
           iconColor="text-rose-400"
           iconBgColor="bg-rose-500/10"
           value={String(data?.pagination ? totalInRange : '—')}
-          label="Records in range"
+          label="Registros no período"
         />
         {mostRecent && (
           <MetricCard
@@ -219,7 +219,7 @@ export function WomensHealthSection({
             iconColor={phaseStyle(mostRecent.current_phase_type).text}
             iconBgColor={phaseStyle(mostRecent.current_phase_type).bg}
             value={phaseStyle(mostRecent.current_phase_type).label}
-            label="Latest phase"
+            label="Fase mais recente"
           />
         )}
         {mostRecent && mostRecent.cycle_length !== null && (
@@ -228,7 +228,7 @@ export function WomensHealthSection({
             iconColor="text-violet-400"
             iconBgColor="bg-violet-500/10"
             value={`${mostRecent.cycle_length}d`}
-            label="Last cycle length"
+            label="Duração do último ciclo"
           />
         )}
       </div>
@@ -236,7 +236,7 @@ export function WomensHealthSection({
       {/* Records table */}
       <div className="rounded-xl border border-border/60 bg-card/30 overflow-hidden">
         <SectionHeader
-          title="Cycle Records"
+          title="Registros de Ciclo"
           dateRange={dateRange}
           onDateRangeChange={(v) => {
             pagination.reset();
@@ -259,7 +259,7 @@ export function WomensHealthSection({
           </div>
         ) : records.length === 0 ? (
           <div className="px-6 py-12 text-center text-muted-foreground text-sm">
-            No cycle records found for this period.
+            Nenhum registro de ciclo encontrado para este período.
           </div>
         ) : (
           <div className="divide-y divide-border/40">

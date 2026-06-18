@@ -79,9 +79,9 @@ function SyncsPage() {
     <div className="p-8">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-medium text-white">Syncs</h1>
+          <h1 className="text-2xl font-medium text-white">Sincronizações</h1>
           <p className="text-sm text-zinc-500 mt-1">
-            Monitor sync activity across all users and providers.
+            Monitore a atividade de sincronização de todos os pacientes e provedores.
           </p>
         </div>
         <Button
@@ -92,7 +92,7 @@ function SyncsPage() {
           className="gap-2"
         >
           <RefreshCw className={cn('h-4 w-4', isFetching && 'animate-spin')} />
-          Refresh
+          Atualizar
         </Button>
       </div>
 
@@ -100,7 +100,7 @@ function SyncsPage() {
       <div className="flex flex-wrap items-center gap-3 mb-6">
         <Filter className="h-4 w-4 text-zinc-500" />
         <Input
-          placeholder="Filter by user ID..."
+          placeholder="Filtrar por ID do paciente..."
           value={userIdInput}
           onChange={(e) => {
             setUserIdInput(e.target.value);
@@ -110,7 +110,7 @@ function SyncsPage() {
         />
         <FilterSelect
           value={filters.provider}
-          placeholder="Provider"
+          placeholder="Provedor"
           options={providerOptions}
           onChange={(v) => {
             setFilters((f) => ({ ...f, provider: v || undefined }));
@@ -128,7 +128,7 @@ function SyncsPage() {
         />
         <FilterSelect
           value={filters.source}
-          placeholder="Source"
+          placeholder="Origem"
           options={[
             'pull',
             'webhook',
@@ -150,11 +150,11 @@ function SyncsPage() {
             className="h-8 gap-1 text-xs text-zinc-400"
           >
             <X className="h-3 w-3" />
-            Clear
+            Limpar
           </Button>
         )}
         <div className="ml-auto flex items-center gap-2">
-          <span className="text-xs text-zinc-500">Per page:</span>
+          <span className="text-xs text-zinc-500">Por página:</span>
           <select
             value={pageSize}
             onChange={(e) => {
@@ -183,7 +183,7 @@ function SyncsPage() {
         <div className="rounded-lg border border-dashed bg-muted/20 p-12 text-center">
           <History className="mx-auto h-8 w-8 text-muted-foreground/40" />
           <p className="mt-2 text-sm text-muted-foreground">
-            No sync activity found.
+            Nenhuma atividade de sincronização encontrada.
           </p>
         </div>
       ) : (
@@ -192,20 +192,20 @@ function SyncsPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-zinc-800 bg-zinc-900/50 text-zinc-400 text-xs">
-                  <th className="px-4 py-2.5 text-left font-medium">User ID</th>
+                  <th className="px-4 py-2.5 text-left font-medium">ID do paciente</th>
                   <th className="px-4 py-2.5 text-left font-medium">
-                    Provider
+                    Provedor
                   </th>
-                  <th className="px-4 py-2.5 text-left font-medium">Source</th>
+                  <th className="px-4 py-2.5 text-left font-medium">Origem</th>
                   <th className="px-4 py-2.5 text-left font-medium">Status</th>
                   <th className="px-4 py-2.5 text-left font-medium">
-                    Duration
+                    Duração
                   </th>
                   <th className="px-4 py-2.5 text-left font-medium">
-                    Items / Message
+                    Itens / Mensagem
                   </th>
                   <th className="px-4 py-2.5 text-left font-medium">
-                    Last Update
+                    Última atualização
                   </th>
                 </tr>
               </thead>
@@ -220,7 +220,7 @@ function SyncsPage() {
           {/* Pagination */}
           <div className="flex items-center justify-between mt-4">
             <p className="text-xs text-zinc-500">
-              Showing {page * pageSize + 1}–
+              Exibindo {page * pageSize + 1}–
               {page * pageSize + paginatedRuns.length}
               {hasMore ? '+' : ''}
             </p>
@@ -231,7 +231,7 @@ function SyncsPage() {
                 disabled={page === 0}
                 onClick={() => setPage((p) => p - 1)}
               >
-                Previous
+                Anterior
               </Button>
               <Button
                 variant="outline"
@@ -239,7 +239,7 @@ function SyncsPage() {
                 disabled={!hasMore}
                 onClick={() => setPage((p) => p + 1)}
               >
-                Next
+                Próximo
               </Button>
             </div>
           </div>

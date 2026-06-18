@@ -22,14 +22,14 @@ export function DashboardErrorState({
           <AlertTriangle className="h-6 w-6 text-[hsl(var(--destructive))]" />
         </div>
         <h2 className="relative text-lg font-semibold text-foreground">
-          Something went wrong
+          Algo deu errado
         </h2>
         <p className="relative mb-6 mt-1 text-sm text-muted-foreground">
-          Failed to load dashboard data. Please try again.
+          Falha ao carregar os dados do painel. Tente novamente.
         </p>
         <Button variant="outline" onClick={onRetry} className="relative">
           <RefreshCw className="mr-2 h-4 w-4" />
-          Retry
+          Tentar novamente
         </Button>
       </div>
     </div>

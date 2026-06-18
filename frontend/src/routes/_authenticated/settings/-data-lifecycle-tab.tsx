@@ -65,13 +65,13 @@ export function DataLifecycleTab() {
       archiveEnabled &&
       (isNaN(parseInt(archiveDays)) || parseInt(archiveDays) < 1)
     ) {
-      return 'Archive days must be at least 1';
+      return 'Os dias de arquivamento devem ser no mínimo 1';
     }
     if (
       deleteEnabled &&
       (isNaN(parseInt(deleteDays)) || parseInt(deleteDays) < 1)
     ) {
-      return 'Delete days must be at least 1';
+      return 'Os dias de exclusão devem ser no mínimo 1';
     }
     return null;
   }, [archiveEnabled, archiveDays, deleteEnabled, deleteDays]);
@@ -81,7 +81,7 @@ export function DataLifecycleTab() {
       const a = parseInt(archiveDays);
       const d = parseInt(deleteDays);
       if (!isNaN(a) && !isNaN(d) && d <= a) {
-        return `Retention (${d}d) triggers before archival (${a}d) — data will be deleted before it can be archived. Archival is effectively disabled with this configuration.`;
+        return `A retenção (${d}d) ocorre antes do arquivamento (${a}d) — os dados serão excluídos antes de poderem ser arquivados. Com esta configuração, o arquivamento fica efetivamente desativado.`;
       }
     }
     return null;
@@ -122,10 +122,10 @@ export function DataLifecycleTab() {
     return (
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-12 text-center">
         <p className="text-muted-foreground mb-4">
-          Failed to load archival settings
+          Falha ao carregar as configurações de arquivamento
         </p>
         <Button variant="outline" onClick={() => refetch()}>
-          Retry
+          Tentar novamente
         </Button>
       </div>
     );
@@ -139,10 +139,10 @@ export function DataLifecycleTab() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-medium text-foreground">
-            Data Lifecycle
+            Ciclo de vida dos dados
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Configure data archival and retention policies for time-series data
+            Configure políticas de arquivamento e retenção para dados de séries temporais
           </p>
         </div>
         <div className="flex gap-2">
@@ -154,12 +154,12 @@ export function DataLifecycleTab() {
               {updateMutation.isPending ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  Saving...
+                  Salvando...
                 </>
               ) : (
                 <>
                   <CheckCircle2 className="h-4 w-4" />
-                  Save Changes
+                  Salvar alterações
                 </>
               )}
             </Button>
@@ -173,29 +173,29 @@ export function DataLifecycleTab() {
           <div className="px-6 py-4 border-b border-border/60 flex items-center gap-2">
             <HardDrive className="h-4 w-4 text-muted-foreground" />
             <h3 className="text-sm font-medium text-foreground">
-              Storage Overview
+              Visão geral do armazenamento
             </h3>
           </div>
           <div className="p-6">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <StorageStat
-                label="Live Data (data_point_series)"
+                label="Dados ativos (data_point_series)"
                 value={storage.live_total_pretty}
-                sub={`${storage.live_row_count.toLocaleString()} rows`}
-                detail={`${storage.live_data_pretty} + ${storage.live_index_pretty} indexes`}
+                sub={`${storage.live_row_count.toLocaleString()} linhas`}
+                detail={`${storage.live_data_pretty} + ${storage.live_index_pretty} índices`}
               />
               <StorageStat
-                label="Archive Data"
+                label="Dados arquivados"
                 value={storage.archive_total_pretty}
-                sub={`${storage.archive_row_count.toLocaleString()} rows`}
-                detail={`${storage.archive_data_pretty} + ${storage.archive_index_pretty} indexes`}
+                sub={`${storage.archive_row_count.toLocaleString()} linhas`}
+                detail={`${storage.archive_data_pretty} + ${storage.archive_index_pretty} índices`}
               />
               <StorageStat
-                label="Other Tables"
+                label="Outras tabelas"
                 value={storage.other_tables_pretty}
               />
               <StorageStat
-                label="Total Database"
+                label="Banco de dados total"
                 value={storage.total_pretty}
                 highlight
               />
@@ -220,19 +220,19 @@ export function DataLifecycleTab() {
         <div className="px-6 py-4 border-b border-border/60 flex items-center gap-2">
           <Archive className="h-4 w-4 text-muted-foreground" />
           <h3 className="text-sm font-medium text-foreground">
-            Archival Policy
+            Política de arquivamento
           </h3>
         </div>
         <div className="p-6 space-y-4">
           <p className="text-sm text-muted-foreground">
-            When enabled, per-sample time-series data older than the configured
-            threshold is aggregated into daily summaries. This dramatically
-            reduces storage while preserving aggregate accuracy.
+            Quando ativado, os dados de séries temporais por amostra mais antigos
+            que o limite configurado são agregados em resumos diários. Isso reduz
+            drasticamente o armazenamento, preservando a precisão dos agregados.
           </p>
 
           <div className="flex items-center justify-between">
             <Label htmlFor="archive-toggle" className="text-foreground">
-              Enable archival
+              Ativar arquivamento
             </Label>
             <Switch
               id="archive-toggle"
@@ -247,7 +247,7 @@ export function DataLifecycleTab() {
                 htmlFor="archive-days"
                 className="text-muted-foreground whitespace-nowrap"
               >
-                Archive data older than
+                Arquivar dados mais antigos que
               </Label>
               <Input
                 id="archive-days"
@@ -258,7 +258,7 @@ export function DataLifecycleTab() {
                 onChange={(e) => setArchiveDays(e.target.value)}
                 className="w-24"
               />
-              <span className="text-muted-foreground text-sm">days</span>
+              <span className="text-muted-foreground text-sm">dias</span>
             </div>
           )}
         </div>
@@ -269,20 +269,20 @@ export function DataLifecycleTab() {
         <div className="px-6 py-4 border-b border-border/60 flex items-center gap-2">
           <Trash2 className="h-4 w-4 text-muted-foreground" />
           <h3 className="text-sm font-medium text-foreground">
-            Retention Policy
+            Política de retenção
           </h3>
         </div>
         <div className="p-6 space-y-4">
           <p className="text-sm text-muted-foreground">
-            When enabled, data older than the configured threshold is
-            permanently deleted. Without archival, rows are deleted directly
-            from the live table. With archival, only archived aggregates are
-            deleted. This is irreversible.
+            Quando ativado, os dados mais antigos que o limite configurado são
+            excluídos permanentemente. Sem arquivamento, as linhas são excluídas
+            diretamente da tabela ativa. Com arquivamento, apenas os agregados
+            arquivados são excluídos. Esta ação é irreversível.
           </p>
 
           <div className="flex items-center justify-between">
             <Label htmlFor="delete-toggle" className="text-foreground">
-              Enable automatic deletion
+              Ativar exclusão automática
             </Label>
             <Switch
               id="delete-toggle"
@@ -297,7 +297,7 @@ export function DataLifecycleTab() {
                 htmlFor="delete-days"
                 className="text-muted-foreground whitespace-nowrap"
               >
-                Delete data older than
+                Excluir dados mais antigos que
               </Label>
               <Input
                 id="delete-days"
@@ -308,7 +308,7 @@ export function DataLifecycleTab() {
                 onChange={(e) => setDeleteDays(e.target.value)}
                 className="w-24"
               />
-              <span className="text-muted-foreground text-sm">days</span>
+              <span className="text-muted-foreground text-sm">dias</span>
             </div>
           )}
         </div>
@@ -335,13 +335,13 @@ export function DataLifecycleTab() {
         <div className="px-6 py-4 border-b border-border/60 flex items-center gap-2">
           <Play className="h-4 w-4 text-muted-foreground" />
           <h3 className="text-sm font-medium text-foreground">
-            Manual Trigger
+            Execução manual
           </h3>
         </div>
         <div className="p-6 flex items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            Run the archival and retention job immediately instead of waiting
-            for the daily schedule.
+            Execute a rotina de arquivamento e retenção imediatamente, em vez de
+            aguardar o agendamento diário.
           </p>
           <Button
             variant="outline"
@@ -351,12 +351,12 @@ export function DataLifecycleTab() {
             {triggerMutation.isPending || updateMutation.isPending ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Processing...
+                Processando...
               </>
             ) : (
               <>
                 <Play className="h-4 w-4" />
-                Run Now
+                Executar agora
               </>
             )}
           </Button>
@@ -410,20 +410,20 @@ const VOLUME_COMPRESSION = 0.002;
 
 const GROWTH_CONFIG = {
   bounded: {
-    label: 'O(1) — Bounded',
+    label: 'O(1) — Limitado',
     color: 'text-[hsl(var(--success-muted))]',
     bg: 'bg-[hsl(var(--success-muted)/0.1)] border-[hsl(var(--success-muted)/0.2)]',
     chartColor: '#34d399',
     description:
-      'Storage is capped. Old data is deleted after the retention window and total size stabilises.',
+      'O armazenamento é limitado. Os dados antigos são excluídos após a janela de retenção e o tamanho total se estabiliza.',
   },
   linear_efficient: {
-    label: 'O(n) — Linear (efficient)',
+    label: 'O(n) — Linear (eficiente)',
     color: 'text-[hsl(var(--warning-muted))]',
     bg: 'bg-[hsl(var(--warning-muted)/0.1)] border-[hsl(var(--warning-muted)/0.2)]',
     chartColor: '#fbbf24',
     description:
-      'Live data is bounded by the archive window. Daily aggregates accumulate indefinitely at ~1/500 of the raw rate.',
+      'Os dados ativos são limitados pela janela de arquivamento. Os agregados diários acumulam indefinidamente a ~1/500 da taxa bruta.',
   },
   linear: {
     label: 'O(n) — Linear',
@@ -431,7 +431,7 @@ const GROWTH_CONFIG = {
     bg: 'bg-[hsl(var(--destructive-muted)/0.1)] border-[hsl(var(--destructive-muted)/0.2)]',
     chartColor: '#f87171',
     description:
-      'All raw samples are kept forever. Storage grows linearly with time and connected devices.',
+      'Todas as amostras brutas são mantidas para sempre. O armazenamento cresce linearmente com o tempo e os dispositivos conectados.',
   },
 } as const;
 
@@ -545,11 +545,11 @@ function GrowthProjection({
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden min-h-[200px] flex items-center justify-center">
         <div className="text-center text-muted-foreground">
           <AlertTriangle className="h-8 w-8 mx-auto mb-2 opacity-50" />
-          <p>Invalid configuration</p>
+          <p>Configuração inválida</p>
           <p className="text-xs mt-1">
-            Please enter valid duration in days ({archiveInvalid && 'Archival'}
-            {archiveInvalid && deleteInvalid && ' & '}
-            {deleteInvalid && 'Retention'})
+            Informe uma duração válida em dias ({archiveInvalid && 'Arquivamento'}
+            {archiveInvalid && deleteInvalid && ' e '}
+            {deleteInvalid && 'Retenção'})
           </p>
         </div>
       </div>
@@ -608,7 +608,7 @@ function GrowthProjection({
         <div className="flex items-center gap-2">
           <TrendingUp className="h-4 w-4 text-muted-foreground" />
           <h3 className="text-sm font-medium text-foreground">
-            Growth Projection
+            Projeção de crescimento
           </h3>
         </div>
         <span
@@ -666,11 +666,11 @@ function GrowthProjection({
                   fontSize: 12,
                 }}
                 labelFormatter={(m) =>
-                  `Month ${Number(m)} (day ${Number(m) * 30})`
+                  `Mês ${Number(m)} (dia ${Number(m) * 30})`
                 }
                 formatter={(v) => [
                   formatBytes(Number(v ?? 0)),
-                  'Estimated size',
+                  'Tamanho estimado',
                 ]}
               />
               <Area
@@ -687,24 +687,24 @@ function GrowthProjection({
         <div className="space-y-1 text-xs text-muted-foreground/70">
           {storage.live_row_count > 0 ? (
             <p>
-              Daily ingest estimate:{' '}
+              Estimativa de ingestão diária:{' '}
               <strong className="text-muted-foreground">
-                ~{formatBytes(dailyRawEstimate)}/day
+                ~{formatBytes(dailyRawEstimate)}/dia
               </strong>{' '}
-              = live table ({formatBytes(liveTotalBytes)}) ÷ {spanDays} days of
-              data.
+              = tabela ativa ({formatBytes(liveTotalBytes)}) ÷ {spanDays} dias de
+              dados.
               {archivalEffective &&
-                ' Archive compression ≈ 1/500 of raw volume.'}
+                ' Compressão de arquivamento ≈ 1/500 do volume bruto.'}
             </p>
           ) : (
             <p>
-              No live data yet — projection shows a flat line at the current
-              database size.
+              Ainda não há dados ativos — a projeção mostra uma linha plana no
+              tamanho atual do banco de dados.
             </p>
           )}
           <p>
-            Estimates are approximate and depend on connected devices, data
-            frequency, and schema changes.
+            As estimativas são aproximadas e dependem dos dispositivos
+            conectados, da frequência dos dados e de alterações no schema.
           </p>
         </div>
       </div>

@@ -32,14 +32,14 @@ function WebhooksPage() {
     <div className="p-6 md:p-8 space-y-6">
       <PageHeader
         title="Webhooks"
-        description="Receive real-time events when wearable data is ingested."
+        description="Receba eventos em tempo real quando dados de wearables são ingeridos."
         action={
           <Button
             onClick={() => setIsCreateOpen(true)}
             disabled={isSvixDisabled}
           >
             <Plus className="h-4 w-4" />
-            Add webhook
+            Adicionar webhook
           </Button>
         }
       />
@@ -47,12 +47,12 @@ function WebhooksPage() {
       {isSvixDisabled ? (
         <div className="rounded-2xl border border-[hsl(var(--warning-muted)/0.4)] bg-[hsl(var(--warning-muted)/0.08)] p-6">
           <p className="text-sm font-medium text-[hsl(var(--warning-muted))]">
-            Webhooks are not enabled on this instance.
+            Os webhooks não estão habilitados nesta instância.
           </p>
           <p className="text-xs text-muted-foreground mt-1">
-            Configure <code>SVIX_AUTH_TOKEN</code> or{' '}
-            <code>SVIX_JWT_SECRET</code> in the backend environment to enable
-            outgoing webhook delivery.
+            Configure <code>SVIX_AUTH_TOKEN</code> ou{' '}
+            <code>SVIX_JWT_SECRET</code> no ambiente do backend para habilitar
+            o envio de webhooks.
           </p>
         </div>
       ) : endpoints.isLoading ? (
@@ -64,9 +64,9 @@ function WebhooksPage() {
       ) : endpoints.error ? (
         <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 p-8 text-center backdrop-blur-xl">
           <p className="text-muted-foreground mb-4">
-            Failed to load webhooks. Please try again.
+            Falha ao carregar os webhooks. Tente novamente.
           </p>
-          <Button onClick={() => endpoints.refetch()}>Retry</Button>
+          <Button onClick={() => endpoints.refetch()}>Tentar novamente</Button>
         </div>
       ) : endpoints.data && endpoints.data.length > 0 ? (
         <WebhooksTable data={endpoints.data} onDelete={setDeleteId} />
@@ -90,15 +90,15 @@ function EmptyState({ onCreate }: { onCreate: () => void }) {
       <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-border/60 bg-muted/40">
         <WebhookIcon className="h-6 w-6 text-muted-foreground" />
       </div>
-      <p className="font-medium text-foreground">No webhooks configured</p>
+      <p className="font-medium text-foreground">Nenhum webhook configurado</p>
       <p className="text-sm text-muted-foreground mt-1 max-w-md mx-auto">
-        Subscribe to events like <code>workout.created</code> or{' '}
-        <code>sleep.created</code> and we'll POST signed payloads to your URL.
+        Assine eventos como <code>workout.created</code> ou{' '}
+        <code>sleep.created</code> e enviaremos payloads assinados via POST para a sua URL.
       </p>
       <div className="mt-5 flex justify-center gap-3">
         <Button onClick={onCreate}>
           <Plus className="h-4 w-4" />
-          Create your first webhook
+          Crie seu primeiro webhook
         </Button>
         <a
           href="https://openwearables.io/docs"
@@ -106,7 +106,7 @@ function EmptyState({ onCreate }: { onCreate: () => void }) {
           rel="noopener noreferrer"
         >
           <Button variant="outline">
-            Read the docs
+            Ler a documentação
             <ExternalLink className="h-3 w-3" />
           </Button>
         </a>

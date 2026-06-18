@@ -76,10 +76,10 @@ function RegisterPage() {
           <div className="w-full max-w-sm mx-auto space-y-6 my-auto py-8">
             <div className="space-y-2">
               <h1 className="text-2xl font-medium tracking-tight text-white">
-                Create account
+                Criar conta
               </h1>
               <p className="text-sm text-zinc-500">
-                Sign up to start building with Open Wearables
+                Cadastre-se para começar a usar o Open Wearables
               </p>
             </div>
 
@@ -87,7 +87,7 @@ function RegisterPage() {
               {/* Email */}
               <div className="space-y-1.5">
                 <Label htmlFor="email" className="text-xs text-zinc-300">
-                  Email address
+                  Endereço de e-mail
                 </Label>
                 <div className="relative group">
                   <Input
@@ -95,7 +95,7 @@ function RegisterPage() {
                     id="email"
                     {...form.register('email')}
                     className="bg-zinc-900/50 border-zinc-800 pr-10"
-                    placeholder="developer@example.com"
+                    placeholder="desenvolvedor@exemplo.com"
                   />
                   <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none opacity-0 group-focus-within:opacity-100 transition-opacity">
                     <Mail className="w-4 h-4 text-zinc-500" />
@@ -111,7 +111,7 @@ function RegisterPage() {
               {/* Password */}
               <div className="space-y-1.5">
                 <Label htmlFor="password" className="text-xs text-zinc-300">
-                  Password
+                  Senha
                 </Label>
                 <div className="relative group">
                   <Input
@@ -119,7 +119,7 @@ function RegisterPage() {
                     id="password"
                     {...form.register('password')}
                     className="bg-zinc-900/50 border-zinc-800 pr-10"
-                    placeholder="At least 8 characters"
+                    placeholder="Pelo menos 8 caracteres"
                   />
                   <button
                     type="button"
@@ -146,7 +146,7 @@ function RegisterPage() {
                   htmlFor="confirmPassword"
                   className="text-xs text-zinc-300"
                 >
-                  Confirm password
+                  Confirmar senha
                 </Label>
                 <div className="relative group">
                   <Input
@@ -154,7 +154,7 @@ function RegisterPage() {
                     id="confirmPassword"
                     {...form.register('confirmPassword')}
                     className="bg-zinc-900/50 border-zinc-800 pr-10"
-                    placeholder="Confirm your password"
+                    placeholder="Confirme sua senha"
                   />
                   <button
                     type="button"
@@ -180,11 +180,11 @@ function RegisterPage() {
                 {isRegistering ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Creating account...
+                    Criando conta...
                   </>
                 ) : (
                   <>
-                    Create account
+                    Criar conta
                     <ArrowRight className="w-4 h-4 opacity-60" />
                   </>
                 )}
@@ -192,12 +192,12 @@ function RegisterPage() {
             </form>
 
             <p className="text-center text-sm text-zinc-500">
-              Already have an account?{' '}
+              Já tem uma conta?{' '}
               <Link
                 to={ROUTES.login}
                 className="text-white hover:text-zinc-200 transition-colors"
               >
-                Sign in
+                Entrar
               </Link>
             </p>
           </div>
@@ -207,10 +207,10 @@ function RegisterPage() {
             <p>{getCopyrightText()}</p>
             <div className="flex gap-3">
               <a href="#" className="hover:text-zinc-400 transition-colors">
-                Privacy
+                Privacidade
               </a>
               <a href="#" className="hover:text-zinc-400 transition-colors">
-                Terms
+                Termos
               </a>
             </div>
           </div>
@@ -223,11 +223,11 @@ function RegisterPage() {
           <div className="relative h-full flex flex-col items-center justify-center p-8">
             <div className="w-full max-w-[350px] space-y-6">
               <h2 className="text-xl font-medium text-white text-center">
-                Start Building Today
+                Comece a construir hoje
               </h2>
               <p className="text-sm text-zinc-500 text-center">
-                Create your developer account and integrate health data from any
-                wearable device.
+                Crie sua conta de desenvolvedor e integre dados de saúde de
+                qualquer dispositivo wearable.
               </p>
 
               <div className="space-y-4 mt-8">
@@ -237,10 +237,10 @@ function RegisterPage() {
                   </div>
                   <div>
                     <h3 className="text-sm font-medium text-white">
-                      Quick Setup
+                      Configuração rápida
                     </h3>
                     <p className="text-xs text-zinc-500 mt-1">
-                      Get started in minutes with our SDK
+                      Comece em minutos com nosso SDK
                     </p>
                   </div>
                 </div>
@@ -251,10 +251,10 @@ function RegisterPage() {
                   </div>
                   <div>
                     <h3 className="text-sm font-medium text-white">
-                      Enterprise Ready
+                      Pronto para empresas
                     </h3>
                     <p className="text-xs text-zinc-500 mt-1">
-                      SOC 2, HIPAA compliant infrastructure
+                      Infraestrutura em conformidade com SOC 2 e HIPAA
                     </p>
                   </div>
                 </div>
@@ -265,10 +265,10 @@ function RegisterPage() {
                   </div>
                   <div>
                     <h3 className="text-sm font-medium text-white">
-                      AI-Powered Insights
+                      Insights com IA
                     </h3>
                     <p className="text-xs text-zinc-500 mt-1">
-                      Natural language automations and insights
+                      Automações e insights em linguagem natural
                     </p>
                   </div>
                 </div>

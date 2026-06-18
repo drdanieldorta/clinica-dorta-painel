@@ -34,14 +34,14 @@ export function EventDeleteDialog({
         </DialogHeader>
         <DialogFooter className="gap-3">
           <Button variant="outline" onClick={onClose}>
-            Cancel
+            Cancelar
           </Button>
           <Button
             variant="destructive"
             disabled={isPending}
             onClick={onConfirm}
           >
-            {isPending ? 'Deleting...' : 'Delete'}
+            {isPending ? 'Excluindo...' : 'Excluir'}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -119,7 +119,7 @@ export function UsersTable({
   }, [pagination, sorting, debouncedSearch]);
 
   const handleCopyId = async (id: string) => {
-    const success = await copyToClipboard(id, 'User ID copied to clipboard');
+    const success = await copyToClipboard(id, 'ID do paciente copiado para a área de transferência');
     if (success) {
       setCopiedId(id);
       setTimeout(() => setCopiedId(null), 2000);
@@ -130,7 +130,7 @@ export function UsersTable({
     const pairLink = `${window.location.origin}${ROUTES.users}/${userId}/pair`;
     const success = await copyToClipboard(
       pairLink,
-      'Pairing link copied to clipboard'
+      'Link de pareamento copiado para a área de transferência'
     );
     if (success) {
       setCopiedPairLink(userId);
@@ -181,7 +181,7 @@ export function UsersTable({
       accessorKey: 'id',
       header: () => (
         <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-          User ID
+          ID do paciente
         </span>
       ),
       cell: ({ row }) => (
@@ -212,7 +212,7 @@ export function UsersTable({
       accessorFn: (row) =>
         `${row.first_name || ''} ${row.last_name || ''}`.trim(),
       header: ({ column }) => (
-        <SortableHeader column={column}>Name</SortableHeader>
+        <SortableHeader column={column}>Nome</SortableHeader>
       ),
       cell: ({ row }) => {
         const fullName =
@@ -233,7 +233,7 @@ export function UsersTable({
     {
       accessorKey: 'created_at',
       header: ({ column }) => (
-        <SortableHeader column={column}>Created</SortableHeader>
+        <SortableHeader column={column}>Cadastrado</SortableHeader>
       ),
       cell: ({ row }) => (
         <span className="text-xs text-muted-foreground">
@@ -246,7 +246,7 @@ export function UsersTable({
     {
       accessorKey: 'last_synced_at',
       header: ({ column }) => (
-        <SortableHeader column={column}>Last Synced</SortableHeader>
+        <SortableHeader column={column}>Última sincronização</SortableHeader>
       ),
       cell: ({ row }) => (
         <div className="flex items-center gap-1.5">
@@ -255,7 +255,7 @@ export function UsersTable({
               ? formatDistanceToNow(new Date(row.original.last_synced_at), {
                   addSuffix: true,
                 })
-              : 'Never'}
+              : 'Nunca'}
           </span>
           {row.original.last_synced_provider && (
             <Badge
@@ -272,7 +272,7 @@ export function UsersTable({
       id: 'actions',
       header: () => (
         <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider text-right block">
-          Actions
+          Ações
         </span>
       ),
       cell: ({ row }) => (
@@ -284,7 +284,7 @@ export function UsersTable({
             variant="outline"
             size="icon"
             onClick={() => handleCopyPairLink(row.original.id)}
-            title="Copy pairing link"
+            title="Copiar link de pareamento"
           >
             {copiedPairLink === row.original.id ? (
               <Check className="h-4 w-4 text-[hsl(var(--success-muted))]" />
@@ -297,7 +297,7 @@ export function UsersTable({
             size="icon"
             onClick={() => onDelete(row.original.id)}
             disabled={isDeleting}
-            title="Delete user"
+            title="Excluir paciente"
           >
             <Trash2 className="h-4 w-4" />
           </Button>
@@ -368,7 +368,7 @@ export function UsersTable({
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             type="text"
-            placeholder="Search by name or email..."
+            placeholder="Buscar por nome ou e-mail..."
             value={globalFilter}
             onChange={(e) => setGlobalFilter(e.target.value)}
             className="bg-card border-border/60 px-9"
@@ -406,8 +406,8 @@ export function UsersTable({
                 <td colSpan={columns.length} className="px-4 py-12 text-center">
                   <p className="text-muted-foreground">
                     {globalFilter
-                      ? 'No users match your search criteria.'
-                      : 'No users found'}
+                      ? 'Nenhum paciente corresponde aos critérios de busca.'
+                      : 'Nenhum paciente encontrado'}
                   </p>
                 </td>
               </tr>
@@ -452,19 +452,19 @@ export function UsersTable({
       {pageCount > 0 && (
         <div className="p-4 border-t border-border/60 flex items-center justify-between">
           <div className="text-sm text-muted-foreground">
-            Showing{' '}
+            Exibindo{' '}
             <span className="font-medium text-foreground/90">
               {total === 0 ? 0 : pagination.pageIndex * pagination.pageSize + 1}
             </span>{' '}
-            to{' '}
+            a{' '}
             <span className="font-medium text-foreground/90">
               {Math.min(
                 (pagination.pageIndex + 1) * pagination.pageSize,
                 total
               )}
             </span>{' '}
-            of <span className="font-medium text-foreground/90">{total}</span>{' '}
-            users
+            de <span className="font-medium text-foreground/90">{total}</span>{' '}
+            pacientes
           </div>
 
           {pageCount > 1 && (

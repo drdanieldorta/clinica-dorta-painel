@@ -126,7 +126,7 @@ function WorkoutRow({
                 <p className="text-sm font-medium text-foreground">
                   {formatDuration(workout.duration_seconds)}
                 </p>
-                <p className="text-xs text-muted-foreground">Duration</p>
+                <p className="text-xs text-muted-foreground">Duração</p>
               </div>
             </div>
 
@@ -137,7 +137,7 @@ function WorkoutRow({
                 <p className="text-sm font-medium text-foreground">
                   {formatCalories(workout.calories_kcal)}
                 </p>
-                <p className="text-xs text-muted-foreground">Calories</p>
+                <p className="text-xs text-muted-foreground">Calorias</p>
               </div>
             </div>
 
@@ -150,7 +150,7 @@ function WorkoutRow({
                     ? `${Math.round(Number(workout.avg_heart_rate_bpm))} bpm`
                     : '-'}
                 </p>
-                <p className="text-xs text-muted-foreground">Avg HR</p>
+                <p className="text-xs text-muted-foreground">FC Média</p>
               </div>
             </div>
           </div>
@@ -172,7 +172,7 @@ function WorkoutRow({
           {/* Heart Rate During Workout Chart */}
           <div>
             <h4 className="text-xs font-medium text-muted-foreground mb-3 uppercase tracking-wider">
-              Heart Rate During Workout
+              Frequência Cardíaca Durante o Treino
             </h4>
             {hrLoading ? (
               <div className="h-[160px] flex items-center justify-center">
@@ -221,7 +221,7 @@ function WorkoutRow({
               </ChartContainer>
             ) : (
               <p className="text-xs text-muted-foreground text-center py-4">
-                No heart rate data available for this workout
+                Sem dados de frequência cardíaca para este treino
               </p>
             )}
           </div>
@@ -279,7 +279,7 @@ function WorkoutRow({
               className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-[hsl(var(--destructive-muted))] transition-colors"
             >
               <Trash2 className="h-3.5 w-3.5" />
-              Delete workout
+              Excluir treino
             </button>
           </div>
         </div>
@@ -287,8 +287,8 @@ function WorkoutRow({
 
       <EventDeleteDialog
         open={showDelete}
-        title="Delete workout?"
-        description="This workout and all associated data will be permanently removed. This cannot be undone."
+        title="Excluir treino?"
+        description="Este treino e todos os dados associados serão removidos permanentemente. Esta ação não pode ser desfeita."
         isPending={deleteWorkout.isPending}
         onClose={() => setShowDelete(false)}
         onConfirm={() =>
@@ -394,7 +394,7 @@ export function WorkoutSection({
       {/* Summary Section */}
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
         <SectionHeader
-          title="Summary"
+          title="Resumo"
           dateRange={dateRange}
           onDateRangeChange={onDateRangeChange}
         />
@@ -424,7 +424,7 @@ export function WorkoutSection({
                 <p className="text-2xl font-semibold text-foreground">
                   {stats.count}
                 </p>
-                <p className="text-xs text-muted-foreground mt-1">Workouts</p>
+                <p className="text-xs text-muted-foreground mt-1">Treinos</p>
               </div>
 
               {/* Total Time */}
@@ -437,7 +437,7 @@ export function WorkoutSection({
                 <p className="text-2xl font-semibold text-foreground">
                   {formatDuration(stats.totalDuration)}
                 </p>
-                <p className="text-xs text-muted-foreground mt-1">Total Time</p>
+                <p className="text-xs text-muted-foreground mt-1">Tempo Total</p>
               </div>
 
               {/* Calories */}
@@ -450,7 +450,7 @@ export function WorkoutSection({
                 <p className="text-2xl font-semibold text-foreground">
                   {Math.round(stats.totalCalories).toLocaleString()}
                 </p>
-                <p className="text-xs text-muted-foreground mt-1">Calories</p>
+                <p className="text-xs text-muted-foreground mt-1">Calorias</p>
               </div>
 
               {/* Distance */}
@@ -463,12 +463,12 @@ export function WorkoutSection({
                 <p className="text-2xl font-semibold text-foreground">
                   {(stats.totalDistance / 1000).toFixed(1)} km
                 </p>
-                <p className="text-xs text-muted-foreground mt-1">Distance</p>
+                <p className="text-xs text-muted-foreground mt-1">Distância</p>
               </div>
             </div>
           ) : (
             <p className="text-sm text-muted-foreground text-center py-4">
-              No workouts in this period
+              Sem treinos neste período
             </p>
           )}
         </div>
@@ -477,11 +477,11 @@ export function WorkoutSection({
       {/* Workout List Section */}
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
         <SectionHeader
-          title="All Workouts"
+          title="Todos os Treinos"
           rightContent={
             !isLoading && hasData ? (
               <span className="text-xs text-muted-foreground">
-                Page {pagination.currentPage}
+                Página {pagination.currentPage}
               </span>
             ) : undefined
           }
@@ -492,7 +492,7 @@ export function WorkoutSection({
             <WorkoutSectionSkeleton />
           ) : !hasData ? (
             <p className="text-sm text-muted-foreground text-center py-8">
-              No workout data available
+              Nenhum dado de treino disponível
             </p>
           ) : (
             <div className="space-y-4">

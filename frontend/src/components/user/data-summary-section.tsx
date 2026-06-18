@@ -54,7 +54,7 @@ function TypeGrid({
   const max = Math.max(0, ...displayed.map(([, c]) => c));
 
   if (displayed.length === 0) {
-    return <p className="text-sm text-muted-foreground">No data points</p>;
+    return <p className="text-sm text-muted-foreground">Sem pontos de dados</p>;
   }
 
   return (
@@ -130,9 +130,9 @@ function ProviderCard({ provider }: { provider: ProviderDataCount }) {
         <div className="space-y-4 border-t border-border/60 px-4 py-4">
           <div className="grid grid-cols-3 gap-2">
             {[
-              { label: 'Data Points', value: provider.data_points },
-              { label: 'Workouts', value: provider.workout_count },
-              { label: 'Sleep', value: provider.sleep_count },
+              { label: 'Pontos de dados', value: provider.data_points },
+              { label: 'Treinos', value: provider.workout_count },
+              { label: 'Sono', value: provider.sleep_count },
             ].map(({ label, value }) => (
               <div
                 key={label}
@@ -190,9 +190,9 @@ export function DataSummarySection({ userId }: DataSummarySectionProps) {
   return (
     <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
       <div className="px-6 py-4 border-b border-border/60">
-        <h2 className="text-sm font-medium text-foreground">Data Summary</h2>
+        <h2 className="text-sm font-medium text-foreground">Resumo de dados</h2>
         <p className="text-xs text-muted-foreground mt-1">
-          Overview of all health data collected for this user
+          Visão geral de todos os dados de saúde coletados para este paciente
         </p>
       </div>
       <div className="p-6">
@@ -200,7 +200,7 @@ export function DataSummarySection({ userId }: DataSummarySectionProps) {
           <LoadingSkeleton />
         ) : isEmpty ? (
           <div className="text-center py-8">
-            <p className="text-muted-foreground">No data collected yet</p>
+            <p className="text-muted-foreground">Nenhum dado coletado ainda</p>
           </div>
         ) : data ? (
           <div className="space-y-6">
@@ -208,19 +208,19 @@ export function DataSummarySection({ userId }: DataSummarySectionProps) {
             <div className="grid grid-cols-3 gap-3">
               <StatCard
                 icon={Database}
-                label="Data Points"
+                label="Pontos de dados"
                 value={data.total_data_points}
                 iconClass="border-[hsl(var(--primary)/0.3)] bg-[hsl(var(--primary)/0.1)] text-[hsl(var(--primary-muted))]"
               />
               <StatCard
                 icon={Dumbbell}
-                label="Workouts"
+                label="Treinos"
                 value={data.total_workouts}
                 iconClass="border-[hsl(var(--secondary-muted)/0.3)] bg-[hsl(var(--secondary-muted)/0.1)] text-[hsl(var(--secondary-muted))]"
               />
               <StatCard
                 icon={Moon}
-                label="Sleep Events"
+                label="Eventos de sono"
                 value={data.total_sleep_events}
                 iconClass="border-[hsl(var(--accent-muted)/0.3)] bg-[hsl(var(--accent-muted)/0.1)] text-[hsl(var(--accent-muted))]"
               />
@@ -230,7 +230,7 @@ export function DataSummarySection({ userId }: DataSummarySectionProps) {
             {Object.keys(data.series_type_counts).length > 0 && (
               <div>
                 <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Series Types
+                  Tipos de série
                 </h3>
                 <TypeGrid
                   counts={data.series_type_counts}
@@ -243,8 +243,8 @@ export function DataSummarySection({ userId }: DataSummarySectionProps) {
                     className="mt-3 text-xs text-muted-foreground transition-colors hover:text-foreground/90"
                   >
                     {showAllTypes
-                      ? 'Show less'
-                      : `Show all ${Object.keys(data.series_type_counts).length} types`}
+                      ? 'Mostrar menos'
+                      : `Mostrar todos os ${Object.keys(data.series_type_counts).length} tipos`}
                   </button>
                 )}
               </div>
@@ -254,7 +254,7 @@ export function DataSummarySection({ userId }: DataSummarySectionProps) {
             {Object.keys(data.workout_type_counts).length > 0 && (
               <div>
                 <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Workout Types
+                  Tipos de treino
                 </h3>
                 <TypeGrid counts={data.workout_type_counts} />
               </div>
@@ -264,7 +264,7 @@ export function DataSummarySection({ userId }: DataSummarySectionProps) {
             {data.by_provider.length > 0 && (
               <div>
                 <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  By Provider
+                  Por provedor
                 </h3>
                 <div className="space-y-2">
                   {data.by_provider.map((provider) => (

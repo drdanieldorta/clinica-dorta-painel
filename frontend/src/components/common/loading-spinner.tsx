@@ -33,7 +33,7 @@ interface LoadingStateProps {
 }
 
 export function LoadingState({
-  message = 'Loading...',
+  message = 'Carregando...',
   className,
 }: LoadingStateProps) {
   return (

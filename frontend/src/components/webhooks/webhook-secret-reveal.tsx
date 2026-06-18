@@ -29,30 +29,32 @@ export function WebhookSecretReveal({ endpointId }: WebhookSecretRevealProps) {
   return (
     <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-5 space-y-3">
       <div>
-        <h3 className="text-sm font-medium text-foreground">Signing secret</h3>
+        <h3 className="text-sm font-medium text-foreground">
+          Segredo de assinatura
+        </h3>
         <p className="text-xs text-muted-foreground mt-0.5">
-          Use this secret to verify the <code>svix-signature</code> header on
-          incoming webhook requests.
+          Use este segredo para verificar o cabeçalho <code>svix-signature</code>{' '}
+          nas requisições de webhook recebidas.
         </p>
       </div>
 
       {!revealed && (
         <Button variant="outline" size="sm" onClick={() => setRevealed(true)}>
           <Eye className="h-4 w-4" />
-          Reveal secret
+          Revelar segredo
         </Button>
       )}
 
       {revealed && isLoading && (
         <div className="flex items-center gap-2 text-xs text-muted-foreground py-2">
           <Loader2 className="h-3 w-3 animate-spin" />
-          Loading secret...
+          Carregando segredo...
         </div>
       )}
 
       {revealed && error && (
         <p className="text-xs text-[hsl(var(--destructive-muted))]">
-          Failed to load secret.
+          Falha ao carregar o segredo.
         </p>
       )}
 
@@ -65,12 +67,12 @@ export function WebhookSecretReveal({ endpointId }: WebhookSecretRevealProps) {
             {copied ? (
               <>
                 <Check className="h-4 w-4" />
-                Copied
+                Copiado
               </>
             ) : (
               <>
                 <Copy className="h-4 w-4" />
-                Copy
+                Copiar
               </>
             )}
           </Button>
@@ -78,7 +80,7 @@ export function WebhookSecretReveal({ endpointId }: WebhookSecretRevealProps) {
             variant="ghost"
             size="sm"
             onClick={() => setRevealed(false)}
-            title="Hide secret"
+            title="Ocultar segredo"
           >
             <EyeOff className="h-4 w-4" />
           </Button>

@@ -39,49 +39,49 @@ interface CategoryConfig {
 
 const CATEGORY_CONFIG: Record<string, CategoryConfig> = {
   sleep: {
-    label: 'Sleep',
+    label: 'Sono',
     icon: Moon,
     color: 'text-indigo-400',
     maxScale: 100,
   },
   recovery: {
-    label: 'Recovery',
+    label: 'Recuperação',
     icon: Heart,
     color: 'text-rose-400',
     maxScale: 100,
   },
   readiness: {
-    label: 'Readiness',
+    label: 'Prontidão',
     icon: Zap,
     color: 'text-[hsl(var(--success-muted))]',
     maxScale: 100,
   },
   activity: {
-    label: 'Activity',
+    label: 'Atividade',
     icon: Activity,
     color: 'text-sky-400',
     maxScale: 100,
   },
   stress: {
-    label: 'Stress',
+    label: 'Estresse',
     icon: Flame,
     color: 'text-orange-400',
     maxScale: 100,
   },
   body_battery: {
-    label: 'Body Battery',
+    label: 'Bateria Corporal',
     icon: Battery,
     color: 'text-green-400',
     maxScale: 100,
   },
   strain: {
-    label: 'Strain',
+    label: 'Esforço',
     icon: Dumbbell,
     color: 'text-[hsl(var(--destructive-muted))]',
     maxScale: 21,
   },
   resilience: {
-    label: 'Resilience',
+    label: 'Resiliência',
     icon: Shield,
     color: 'text-purple-400',
     maxScale: 100,
@@ -330,7 +330,7 @@ function ScoreDayCard({
       {isExpanded && (
         <div className="px-4 pb-4 pt-2 border-t border-border/60">
           <h4 className="text-xs font-medium text-muted-foreground mb-3 uppercase tracking-wider">
-            Score Components
+            Componentes da Pontuação
           </h4>
           <div className="space-y-4">
             {scores
@@ -488,15 +488,15 @@ export function ScoresSection({
       {/* Summary + Chart Section */}
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
         <SectionHeader
-          title="Health Scores"
+          title="Pontuações de Saúde"
           dateRange={dateRange}
           onDateRangeChange={onDateRangeChange}
         />
 
         <div className="px-6 pt-4">
           <p className="text-xs text-yellow-300/90 bg-yellow-500/10 border border-yellow-500/20 rounded-md px-3 py-2">
-            Scores calculated by Open Wearables (OW) are in an experimental
-            phase and may change as the algorithm is refined.
+            As pontuações calculadas pelo Open Wearables (OW) estão em fase
+            experimental e podem mudar conforme o algoritmo é aprimorado.
           </p>
         </div>
 
@@ -505,14 +505,14 @@ export function ScoresSection({
             <ScoresSkeleton />
           ) : scores.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-4">
-              No health scores in this period
+              Sem pontuações de saúde neste período
             </p>
           ) : (
             <div className="space-y-6">
               {/* Category filter pills */}
               <div className="flex flex-wrap gap-2">
                 <CategoryPill
-                  label="All"
+                  label="Todas"
                   isSelected={selectedCategory === 'all'}
                   onClick={() => setSelectedCategory('all')}
                 />
@@ -538,7 +538,8 @@ export function ScoresSection({
                   <div className="pt-4 border-t border-border/60">
                     <div className="flex items-center justify-between mb-4">
                       <h4 className="text-sm font-medium text-foreground">
-                        {categoryConfig?.label || selectedCategory} Score Trend
+                        Tendência de Pontuação:{' '}
+                        {categoryConfig?.label || selectedCategory}
                       </h4>
                       <div className="flex items-center gap-3">
                         {providers.map((provider) => (
@@ -633,7 +634,7 @@ export function ScoresSection({
       {/* Daily Scores */}
       {!isLoading && dailyScores.length > 0 && (
         <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
-          <SectionHeader title="Daily Scores" />
+          <SectionHeader title="Pontuações Diárias" />
           <div className="p-6">
             <div className="space-y-3">
               {dailyScores.map(({ date, scores: dayScores }) => (

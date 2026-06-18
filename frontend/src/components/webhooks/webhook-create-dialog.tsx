@@ -26,13 +26,14 @@ export function WebhookCreateDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Create webhook endpoint</DialogTitle>
+          <DialogTitle>Criar endpoint de webhook</DialogTitle>
           <DialogDescription>
-            We'll deliver subscribed events to this URL with a signed payload.
+            Entregaremos os eventos inscritos a esta URL com um payload
+            assinado.
           </DialogDescription>
         </DialogHeader>
         <WebhookForm
-          submitLabel="Create webhook"
+          submitLabel="Criar webhook"
           isSubmitting={create.isPending}
           onCancel={() => onOpenChange(false)}
           onSubmit={(data) => {

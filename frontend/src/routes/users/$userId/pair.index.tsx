@@ -49,7 +49,7 @@ function PairWearablePage() {
       return {
         id: apiProvider.provider,
         name: apiProvider.name,
-        description: 'Connect your device',
+        description: 'Conecte seu dispositivo',
         logoPath: apiProvider.icon_url
           ? `${API_CONFIG.baseUrl}${apiProvider.icon_url}`
           : '',
@@ -82,9 +82,9 @@ function PairWearablePage() {
         className="relative z-10 text-center mb-14 space-y-3"
       >
         <h1 className="text-4xl font-medium text-white tracking-tight">
-          Connect a device
+          Conectar um dispositivo
         </h1>
-        <p className="text-lg text-zinc-400">Select your wearable platform</p>
+        <p className="text-lg text-zinc-400">Selecione sua plataforma de wearable</p>
       </motion.div>
 
       {/* Error notification */}
@@ -102,7 +102,7 @@ function PairWearablePage() {
               variant="destructive"
               size="icon"
               onClick={reset}
-              aria-label="Dismiss error"
+              aria-label="Dispensar erro"
             >
               <X className="w-5 h-5" />
             </Button>
@@ -163,12 +163,12 @@ function PairWearablePage() {
                       {provider.isConnected ? (
                         <>
                           <Check className="w-4 h-4 text-emerald-400" />
-                          <span className="text-emerald-400">Connected</span>
+                          <span className="text-emerald-400">Conectado</span>
                         </>
                       ) : (
                         <>
                           <span className="text-zinc-200 group-hover:text-white">
-                            Connect
+                            Conectar
                           </span>
                           <ChevronRight className="w-4 h-4 stroke-[1.5] text-zinc-200 group-hover:text-white" />
                         </>
@@ -191,11 +191,11 @@ function PairWearablePage() {
             <div
               role="status"
               aria-live="polite"
-              aria-label={`Connecting to ${connectingProviderData.name}`}
+              aria-label={`Conectando a ${connectingProviderData.name}`}
               className="w-12 h-12 mx-auto mb-4 border-2 border-white/30 border-t-white rounded-full animate-spin"
             />
             <p className="text-zinc-400">
-              Connecting to {connectingProviderData.name}...
+              Conectando a {connectingProviderData.name}...
             </p>
           </motion.div>
         )}
@@ -221,16 +221,16 @@ function PairWearablePage() {
             >
               <Check className="w-8 h-8 text-green-500" />
             </motion.div>
-            <h2 className="text-xl font-medium text-white mb-2">Connected</h2>
+            <h2 className="text-xl font-medium text-white mb-2">Conectado</h2>
             <p className="text-zinc-400 text-sm mb-6">
-              Your device will start syncing shortly
+              Seu dispositivo começará a sincronizar em breve
             </p>
             <Button
               variant="ghost"
               onClick={reset}
               className="text-zinc-200 hover:text-white hover:bg-white/10"
             >
-              Connect another device
+              Conectar outro dispositivo
             </Button>
           </motion.div>
         )}
@@ -244,7 +244,7 @@ function PairWearablePage() {
         className="mt-20 flex items-center gap-2 text-zinc-500 text-base font-normal opacity-80 hover:opacity-100 transition-opacity"
       >
         <Lock className="w-4 h-4 stroke-[1.5]" />
-        <span>Your data is encrypted and secure</span>
+        <span>Seus dados são criptografados e seguros</span>
       </motion.div>
     </div>
   );

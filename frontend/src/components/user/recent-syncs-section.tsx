@@ -12,12 +12,12 @@ interface RecentSyncsSectionProps {
 }
 
 const SOURCE_LABELS: Record<string, string> = {
-  pull: 'Live Sync',
+  pull: 'Sincronização ao vivo',
   webhook: 'Webhook',
-  sdk: 'SDK Upload',
-  backfill: 'Historical Backfill',
-  xml_import: 'XML Import',
-  linked_account: 'Linked Account',
+  sdk: 'Envio via SDK',
+  backfill: 'Preenchimento de histórico',
+  xml_import: 'Importação de XML',
+  linked_account: 'Conta vinculada',
 };
 
 const STATUS_BADGE: Record<string, string> = {
@@ -48,11 +48,11 @@ function formatRelative(iso: string | null): string {
   const diff = Date.now() - date.getTime();
   if (diff < 0) return date.toLocaleString();
   const s = Math.floor(diff / 1000);
-  if (s < 60) return `${s}s ago`;
+  if (s < 60) return `há ${s}s`;
   const m = Math.floor(s / 60);
-  if (m < 60) return `${m}m ago`;
+  if (m < 60) return `há ${m}min`;
   const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h ago`;
+  if (h < 24) return `há ${h}h`;
   return date.toLocaleString();
 }
 
@@ -88,7 +88,7 @@ function RunRow({ run }: { run: SyncRunSummary }) {
               <span>·</span>
               <span className="tabular-nums">
                 {run.items_processed}
-                {run.items_total !== null ? ` / ${run.items_total}` : ''} items
+                {run.items_total !== null ? ` / ${run.items_total}` : ''} itens
               </span>
             </>
           )}
@@ -127,7 +127,7 @@ export function RecentSyncsSection({ userId }: RecentSyncsSectionProps) {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <History className="h-5 w-5 text-muted-foreground" />
-          <h2 className="text-lg font-semibold">Recent Syncs</h2>
+          <h2 className="text-lg font-semibold">Sincronizações recentes</h2>
         </div>
         <Button
           variant="outline"
@@ -142,7 +142,7 @@ export function RecentSyncsSection({ userId }: RecentSyncsSectionProps) {
           <RefreshCw
             className={cn('h-4 w-4', isFetchingRuns && 'animate-spin')}
           />
-          Refresh
+          Atualizar
         </Button>
       </div>
 
@@ -156,7 +156,7 @@ export function RecentSyncsSection({ userId }: RecentSyncsSectionProps) {
         <div className="rounded-lg border border-dashed bg-muted/20 p-8 text-center">
           <History className="mx-auto h-8 w-8 text-muted-foreground/40" />
           <p className="mt-2 text-sm text-muted-foreground">
-            No sync activity in the last 24 hours.
+            Nenhuma atividade de sincronização nas últimas 24 horas.
           </p>
         </div>
       ) : (

@@ -68,7 +68,7 @@ export function TeamTab() {
   const isLoading = isLoadingDevelopers || isLoadingInvitations;
 
   const handleCopyId = async (id: string) => {
-    const success = await copyToClipboard(id, 'ID copied to clipboard');
+    const success = await copyToClipboard(id, 'ID copiado para a área de transferência');
     if (success) {
       setCopiedId(id);
       setTimeout(() => setCopiedId(null), 2000);
@@ -86,7 +86,7 @@ export function TeamTab() {
   const handleInvite = () => {
     const email = inviteEmail.trim();
     if (!email || !isValidEmail(email)) {
-      toast.error('Invalid email address');
+      toast.error('Endereço de e-mail inválido');
       return;
     }
 
@@ -151,14 +151,14 @@ export function TeamTab() {
   if (developersError || invitationsError) {
     return (
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-12 text-center">
-        <p className="text-muted-foreground mb-4">Failed to load team data</p>
+        <p className="text-muted-foreground mb-4">Falha ao carregar os dados da equipe</p>
         <Button
           onClick={() => {
             refetchDevelopers();
             refetchInvitations();
           }}
         >
-          Retry
+          Tentar novamente
         </Button>
       </div>
     );
@@ -169,14 +169,14 @@ export function TeamTab() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-medium text-foreground">Team Members</h2>
+          <h2 className="text-xl font-medium text-foreground">Membros da equipe</h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Manage your team and their access
+            Gerencie sua equipe e os respectivos acessos
           </p>
         </div>
         <Button onClick={() => setIsInviteModalOpen(true)}>
           <UserPlus className="h-4 w-4" />
-          Invite Member
+          Convidar membro
         </Button>
       </div>
 
@@ -186,10 +186,10 @@ export function TeamTab() {
           <div className="px-6 py-4 border-b border-border/60">
             <h3 className="text-sm font-medium text-foreground flex items-center gap-2">
               <Clock className="h-4 w-4 text-[hsl(var(--warning-muted))]" />
-              Pending Invitations
+              Convites pendentes
             </h3>
             <p className="text-xs text-muted-foreground mt-1">
-              Invitations that are waiting to be accepted
+              Convites que aguardam aceitação
             </p>
           </div>
 
@@ -198,19 +198,19 @@ export function TeamTab() {
               <thead>
                 <tr className="border-b border-border/60 text-left">
                   <th className="px-6 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Email
+                    E-mail
                   </th>
                   <th className="px-6 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Sent
+                    Enviado
                   </th>
                   <th className="px-6 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Expires
+                    Expira
                   </th>
                   <th className="px-6 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
                     Status
                   </th>
                   <th className="px-6 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">
-                    Actions
+                    Ações
                   </th>
                 </tr>
               </thead>
@@ -253,7 +253,7 @@ export function TeamTab() {
                           size="icon"
                           onClick={() => handleResendInvitation(invitation.id)}
                           disabled={resendInvitationMutation.isPending}
-                          title="Resend invitation"
+                          title="Reenviar convite"
                         >
                           <RotateCw className="h-4 w-4" />
                         </Button>
@@ -267,7 +267,7 @@ export function TeamTab() {
                             })
                           }
                           disabled={revokeInvitationMutation.isPending}
-                          title="Revoke invitation"
+                          title="Revogar convite"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -284,9 +284,9 @@ export function TeamTab() {
       {/* Team Members Table */}
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
         <div className="px-6 py-4 border-b border-border/60">
-          <h3 className="text-sm font-medium text-foreground">Developers</h3>
+          <h3 className="text-sm font-medium text-foreground">Desenvolvedores</h3>
           <p className="text-xs text-muted-foreground mt-1">
-            All team members with access to this organization
+            Todos os membros da equipe com acesso a esta organização
           </p>
         </div>
 
@@ -296,19 +296,19 @@ export function TeamTab() {
               <thead>
                 <tr className="border-b border-border/60 text-left">
                   <th className="px-6 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Name
+                    Nome
                   </th>
                   <th className="px-6 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Email
+                    E-mail
                   </th>
                   <th className="px-6 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
                     ID
                   </th>
                   <th className="px-6 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Created At
+                    Criado em
                   </th>
                   <th className="px-6 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">
-                    Actions
+                    Ações
                   </th>
                 </tr>
               </thead>
@@ -341,7 +341,7 @@ export function TeamTab() {
                           variant="ghost-faded"
                           size="icon-sm"
                           onClick={() => handleCopyId(developer.id)}
-                          title="Copy ID"
+                          title="Copiar ID"
                         >
                           {copiedId === developer.id ? (
                             <Check className="h-3 w-3 text-[hsl(var(--success-muted))]" />
@@ -367,7 +367,7 @@ export function TeamTab() {
                               })
                             }
                             disabled={deleteMutation.isPending}
-                            title="Remove team member"
+                            title="Remover membro da equipe"
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>
@@ -382,16 +382,16 @@ export function TeamTab() {
         ) : (
           <div className="p-12 text-center">
             <Users className="h-12 w-12 text-muted-foreground/60 mx-auto mb-4" />
-            <p className="text-muted-foreground mb-2">No team members yet</p>
+            <p className="text-muted-foreground mb-2">Nenhum membro na equipe ainda</p>
             <p className="text-sm text-muted-foreground mb-4">
-              Invite your first team member to get started
+              Convide seu primeiro membro de equipe para começar
             </p>
             <Button
               variant="outline"
               onClick={() => setIsInviteModalOpen(true)}
             >
               <UserPlus className="h-4 w-4" />
-              Invite Member
+              Convidar membro
             </Button>
           </div>
         )}
@@ -407,9 +407,9 @@ export function TeamTab() {
       >
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Invite Team Member</DialogTitle>
+            <DialogTitle>Convidar membro da equipe</DialogTitle>
             <DialogDescription>
-              Send an invitation to join your team
+              Envie um convite para entrar na sua equipe
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-1.5 py-4">
@@ -417,12 +417,12 @@ export function TeamTab() {
               htmlFor="invite_email"
               className="text-xs text-foreground/90"
             >
-              Email Address
+              Endereço de e-mail
             </Label>
             <Input
               id="invite_email"
               type="email"
-              placeholder="colleague@example.com"
+              placeholder="colega@exemplo.com"
               value={inviteEmail}
               onChange={(e) => setInviteEmail(e.target.value)}
               onKeyDown={(e) => {
@@ -437,7 +437,7 @@ export function TeamTab() {
               className="bg-muted border-border"
             />
             <p className="text-[10px] text-muted-foreground/70">
-              They will receive an email with instructions to join
+              A pessoa receberá um e-mail com instruções para entrar
             </p>
           </div>
           <DialogFooter className="gap-3">
@@ -449,7 +449,7 @@ export function TeamTab() {
               }}
               disabled={createInvitationMutation.isPending}
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               onClick={handleInvite}
@@ -460,8 +460,8 @@ export function TeamTab() {
               }
             >
               {createInvitationMutation.isPending
-                ? 'Sending...'
-                : 'Send Invitation'}
+                ? 'Enviando...'
+                : 'Enviar convite'}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -471,13 +471,13 @@ export function TeamTab() {
       <Dialog open={!!deleteTarget} onOpenChange={() => setDeleteTarget(null)}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Remove Team Member</DialogTitle>
+            <DialogTitle>Remover membro da equipe</DialogTitle>
             <DialogDescription>
-              Are you sure you want to remove{' '}
+              Tem certeza de que deseja remover{' '}
               <span className="font-medium text-foreground/90">
                 {deleteTarget?.email}
               </span>{' '}
-              from the team? This action cannot be undone.
+              da equipe? Esta ação não pode ser desfeita.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-3">
@@ -486,14 +486,14 @@ export function TeamTab() {
               onClick={() => setDeleteTarget(null)}
               disabled={deleteMutation.isPending}
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               variant="destructive"
               onClick={handleDelete}
               disabled={deleteMutation.isPending}
             >
-              {deleteMutation.isPending ? 'Removing...' : 'Remove'}
+              {deleteMutation.isPending ? 'Removendo...' : 'Remover'}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -503,13 +503,13 @@ export function TeamTab() {
       <Dialog open={!!revokeTarget} onOpenChange={() => setRevokeTarget(null)}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Revoke Invitation</DialogTitle>
+            <DialogTitle>Revogar convite</DialogTitle>
             <DialogDescription>
-              Are you sure you want to revoke the invitation for{' '}
+              Tem certeza de que deseja revogar o convite de{' '}
               <span className="font-medium text-foreground/90">
                 {revokeTarget?.email}
               </span>
-              ? They will no longer be able to join.
+              ? A pessoa não poderá mais entrar.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-3">
@@ -518,14 +518,14 @@ export function TeamTab() {
               onClick={() => setRevokeTarget(null)}
               disabled={revokeInvitationMutation.isPending}
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               variant="destructive"
               onClick={handleRevokeInvitation}
               disabled={revokeInvitationMutation.isPending}
             >
-              {revokeInvitationMutation.isPending ? 'Revoking...' : 'Revoke'}
+              {revokeInvitationMutation.isPending ? 'Revogando...' : 'Revogar'}
             </Button>
           </DialogFooter>
         </DialogContent>

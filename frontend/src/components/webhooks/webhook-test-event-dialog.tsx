@@ -45,16 +45,16 @@ export function WebhookTestEventDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Send test event</DialogTitle>
+          <DialogTitle>Enviar evento de teste</DialogTitle>
           <DialogDescription>
-            Dispatches a sample payload to this endpoint so you can verify the
-            integration end-to-end.
+            Dispara um payload de exemplo para este endpoint para que você possa
+            verificar a integração de ponta a ponta.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-1.5">
           <Label htmlFor="test-event-type" className="text-foreground/90">
-            Event type
+            Tipo de evento
           </Label>
           <select
             id="test-event-type"
@@ -75,7 +75,7 @@ export function WebhookTestEventDialog({
 
         <DialogFooter className="gap-3">
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            Cancelar
           </Button>
           <Button
             disabled={send.isPending || !eventType}
@@ -91,12 +91,12 @@ export function WebhookTestEventDialog({
             {send.isPending ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Sending...
+                Enviando...
               </>
             ) : (
               <>
                 <Send className="h-4 w-4" />
-                Send test
+                Enviar teste
               </>
             )}
           </Button>

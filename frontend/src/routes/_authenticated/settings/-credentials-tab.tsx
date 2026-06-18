@@ -45,7 +45,7 @@ export function CredentialsTab() {
 
   const handleCreate = async () => {
     if (!keyName.trim()) {
-      toast.error('Please enter a key name');
+      toast.error('Informe um nome para a chave');
       return;
     }
 
@@ -59,7 +59,7 @@ export function CredentialsTab() {
   const handleDelete = async (id: string) => {
     if (
       confirm(
-        'Are you sure you want to delete this API key? This action cannot be undone.'
+        'Tem certeza de que deseja excluir esta chave de API? Esta ação não pode ser desfeita.'
       )
     ) {
       await deleteMutation.mutateAsync(id);
@@ -74,7 +74,7 @@ export function CredentialsTab() {
   const handleRenameSubmit = async () => {
     if (!editingKey) return;
     if (!renameKeyName.trim()) {
-      toast.error('Please enter a key name');
+      toast.error('Informe um nome para a chave');
       return;
     }
 
@@ -125,8 +125,8 @@ export function CredentialsTab() {
   if (error) {
     return (
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-12 text-center">
-        <p className="text-muted-foreground mb-4">Failed to load API keys</p>
-        <Button onClick={() => refetch()}>Retry</Button>
+        <p className="text-muted-foreground mb-4">Falha ao carregar as chaves de API</p>
+        <Button onClick={() => refetch()}>Tentar novamente</Button>
       </div>
     );
   }
@@ -137,15 +137,15 @@ export function CredentialsTab() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-medium text-foreground">
-            API Credentials
+            Credenciais de API
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Manage your API keys and widget embed codes
+            Gerencie suas chaves de API e códigos de incorporação de widgets
           </p>
         </div>
         <Button onClick={() => setIsCreateDialogOpen(true)}>
           <Plus className="h-4 w-4" />
-          Create API Key
+          Criar chave de API
         </Button>
       </div>
 
@@ -155,7 +155,7 @@ export function CredentialsTab() {
           <div className="flex items-center gap-3">
             <Globe className="h-4 w-4 text-muted-foreground" />
             <div>
-              <p className="text-xs text-muted-foreground">API Base URL</p>
+              <p className="text-xs text-muted-foreground">URL base da API</p>
               <code className="font-mono text-sm text-foreground/90">
                 {API_CONFIG.baseUrl}
               </code>
@@ -164,9 +164,9 @@ export function CredentialsTab() {
           <Button
             variant="ghost-faded"
             size="icon-sm"
-            aria-label="Copy API URL"
+            aria-label="Copiar URL da API"
             onClick={() =>
-              copyToClipboard(API_CONFIG.baseUrl, 'API URL copied')
+              copyToClipboard(API_CONFIG.baseUrl, 'URL da API copiada')
             }
           >
             <Copy className="h-4 w-4" />
@@ -177,9 +177,9 @@ export function CredentialsTab() {
       {/* API Keys Table */}
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
         <div className="px-6 py-4 border-b border-border/60">
-          <h3 className="text-sm font-medium text-foreground">API Keys</h3>
+          <h3 className="text-sm font-medium text-foreground">Chaves de API</h3>
           <p className="text-xs text-muted-foreground mt-1">
-            Use these keys to authenticate API requests and embed widgets
+            Use estas chaves para autenticar requisições de API e incorporar widgets
           </p>
         </div>
 
@@ -189,16 +189,16 @@ export function CredentialsTab() {
               <thead>
                 <tr className="border-b border-border/60 text-left">
                   <th className="px-6 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Name
+                    Nome
                   </th>
                   <th className="px-6 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Key
+                    Chave
                   </th>
                   <th className="px-6 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Created
+                    Criada em
                   </th>
                   <th className="px-6 py-3 text-xs font-medium text-muted-foreground uppercase tracking-wider text-right">
-                    Actions
+                    Ações
                   </th>
                 </tr>
               </thead>
@@ -244,7 +244,7 @@ export function CredentialsTab() {
                         <Button
                           variant="outline"
                           size="icon"
-                          aria-label="Rename API key"
+                          aria-label="Renomear chave de API"
                           onClick={() => openRenameDialog(key)}
                         >
                           <Pencil className="h-4 w-4" aria-hidden />
@@ -254,7 +254,7 @@ export function CredentialsTab() {
                           size="icon"
                           onClick={() => handleDelete(key.id)}
                           disabled={deleteMutation.isPending}
-                          aria-label="Delete API key"
+                          aria-label="Excluir chave de API"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -268,16 +268,16 @@ export function CredentialsTab() {
         ) : (
           <div className="p-12 text-center">
             <Key className="h-12 w-12 text-muted-foreground/60 mx-auto mb-4" />
-            <p className="text-muted-foreground mb-2">No API keys yet</p>
+            <p className="text-muted-foreground mb-2">Nenhuma chave de API ainda</p>
             <p className="text-sm text-muted-foreground mb-4">
-              Create your first key to get started
+              Crie sua primeira chave para começar
             </p>
             <Button
               variant="outline"
               onClick={() => setIsCreateDialogOpen(true)}
             >
               <Plus className="h-4 w-4" />
-              Create API Key
+              Criar chave de API
             </Button>
           </div>
         )}
@@ -295,25 +295,25 @@ export function CredentialsTab() {
       >
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Rename API Key</DialogTitle>
+            <DialogTitle>Renomear chave de API</DialogTitle>
             <DialogDescription>
-              Update the display name for this API key
+              Atualize o nome de exibição desta chave de API
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-1.5">
             <Label htmlFor="rename_key_name" className="text-foreground/90">
-              Key Name
+              Nome da chave
             </Label>
             <Input
               id="rename_key_name"
               type="text"
-              placeholder="e.g., Production API Key"
+              placeholder="ex.: Chave de API de produção"
               value={renameKeyName}
               onChange={(e) => setRenameKeyName(e.target.value)}
               className="bg-muted border-border"
             />
             <p className="text-[10px] text-muted-foreground/70">
-              A descriptive name to identify this key
+              Um nome descritivo para identificar esta chave
             </p>
           </div>
           <DialogFooter className="gap-3">
@@ -325,13 +325,13 @@ export function CredentialsTab() {
               }}
               disabled={updateMutation.isPending}
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               onClick={handleRenameSubmit}
               disabled={updateMutation.isPending}
             >
-              {updateMutation.isPending ? 'Saving...' : 'Save Changes'}
+              {updateMutation.isPending ? 'Salvando...' : 'Salvar alterações'}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -341,25 +341,25 @@ export function CredentialsTab() {
       <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Create New API Key</DialogTitle>
+            <DialogTitle>Criar nova chave de API</DialogTitle>
             <DialogDescription>
-              Generate a new API key for your application
+              Gere uma nova chave de API para sua aplicação
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-1.5">
             <Label htmlFor="key_name" className="text-foreground/90">
-              Key Name
+              Nome da chave
             </Label>
             <Input
               id="key_name"
               type="text"
-              placeholder="e.g., Production API Key"
+              placeholder="ex.: Chave de API de produção"
               value={keyName}
               onChange={(e) => setKeyName(e.target.value)}
               className="bg-muted border-border"
             />
             <p className="text-[10px] text-muted-foreground/70">
-              A descriptive name to identify this key
+              Um nome descritivo para identificar esta chave
             </p>
           </div>
           <DialogFooter className="gap-3">
@@ -371,10 +371,10 @@ export function CredentialsTab() {
               }}
               disabled={createMutation.isPending}
             >
-              Cancel
+              Cancelar
             </Button>
             <Button onClick={handleCreate} disabled={createMutation.isPending}>
-              {createMutation.isPending ? 'Creating...' : 'Create Key'}
+              {createMutation.isPending ? 'Criando...' : 'Criar chave'}
             </Button>
           </DialogFooter>
         </DialogContent>

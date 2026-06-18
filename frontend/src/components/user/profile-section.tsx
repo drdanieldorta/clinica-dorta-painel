@@ -57,7 +57,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
   const handleCopyUserId = async () => {
     const success = await copyToClipboard(
       userId,
-      'User ID copied to clipboard'
+      'ID do paciente copiado para a área de transferência'
     );
     if (success) {
       setCopiedUserId(true);
@@ -69,7 +69,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
     const pairLink = `${window.location.origin}/users/${userId}/pair`;
     const success = await copyToClipboard(
       pairLink,
-      'Pairing link copied to clipboard'
+      'Link de pareamento copiado para a área de transferência'
     );
     if (success) {
       setCopied(true);
@@ -103,7 +103,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
         <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
           <div className="px-6 py-4 border-b border-border/60 flex items-center justify-between">
             <h2 className="text-sm font-medium text-foreground">
-              User Information
+              Informações do paciente
             </h2>
             <Button
               variant="outline"
@@ -112,7 +112,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
               className="text-muted-foreground hover:text-foreground"
             >
               <Pencil className="h-3.5 w-3.5" />
-              Edit
+              Editar
             </Button>
           </div>
           <div className="p-6">
@@ -130,7 +130,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">User ID</p>
+                  <p className="text-xs text-muted-foreground mb-1">ID do paciente</p>
                   <div className="flex items-center gap-1.5">
                     <code className="font-mono text-sm text-foreground/90 bg-muted px-2 py-1 rounded">
                       {truncateId(user?.id ?? '')}
@@ -150,20 +150,20 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground mb-1">
-                    External User ID
+                    ID externo do paciente
                   </p>
                   <code className="font-mono text-sm text-foreground/90 bg-muted px-2 py-1 rounded">
                     {user?.external_user_id || '—'}
                   </code>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">Email</p>
+                  <p className="text-xs text-muted-foreground mb-1">E-mail</p>
                   <p className="text-sm text-foreground/90">
                     {user?.email || '—'}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground mb-1">Created</p>
+                  <p className="text-xs text-muted-foreground mb-1">Cadastrado</p>
                   <p className="text-sm text-foreground/90">
                     {formatDate(user?.created_at)}
                   </p>
@@ -177,10 +177,10 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
         <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
           <div className="px-6 py-4 border-b border-border/60">
             <h2 className="text-sm font-medium text-foreground">
-              Connected Providers
+              Provedores conectados
             </h2>
             <p className="text-xs text-muted-foreground mt-1">
-              Wearable devices and health platforms connected to this user
+              Dispositivos wearables e plataformas de saúde conectados a este paciente
             </p>
           </div>
           <div className="p-6">
@@ -225,18 +225,18 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
             ) : (
               <div className="text-center py-8">
                 <p className="text-muted-foreground mb-4">
-                  No providers connected yet
+                  Nenhum provedor conectado ainda
                 </p>
                 <Button variant="outline" onClick={handleCopyPairLink}>
                   {copied ? (
                     <>
                       <Check className="h-4 w-4 text-[hsl(var(--success-muted))]" />
-                      Link Copied!
+                      Link copiado!
                     </>
                   ) : (
                     <>
                       <LinkIcon className="h-4 w-4" />
-                      Copy Pairing Link
+                      Copiar link de pareamento
                     </>
                   )}
                 </Button>
@@ -253,14 +253,14 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Edit User</DialogTitle>
-            <DialogDescription>Update user information</DialogDescription>
+            <DialogTitle>Editar paciente</DialogTitle>
+            <DialogDescription>Atualize as informações do paciente</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="first_name" className="text-foreground/90">
-                  First Name
+                  Nome
                 </Label>
                 <Input
                   id="first_name"
@@ -274,7 +274,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="last_name" className="text-foreground/90">
-                  Last Name
+                  Sobrenome
                 </Label>
                 <Input
                   id="last_name"
@@ -289,7 +289,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
             </div>
             <div className="space-y-2">
               <Label htmlFor="email" className="text-foreground/90">
-                Email
+                E-mail
               </Label>
               <Input
                 id="email"
@@ -304,7 +304,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
             </div>
             <div className="space-y-2">
               <Label htmlFor="external_user_id" className="text-foreground/90">
-                External User ID
+                ID externo do paciente
               </Label>
               <Input
                 id="external_user_id"
@@ -319,7 +319,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
                 className="bg-muted border-border"
               />
               <p className="text-xs text-muted-foreground">
-                Optional identifier from your system
+                Identificador opcional do seu sistema
               </p>
             </div>
           </div>
@@ -328,10 +328,10 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
               variant="outline"
               onClick={() => setIsEditDialogOpen(false)}
             >
-              Cancel
+              Cancelar
             </Button>
             <Button onClick={handleEditSubmit} disabled={isUpdating}>
-              {isUpdating ? 'Saving...' : 'Save Changes'}
+              {isUpdating ? 'Salvando...' : 'Salvar alterações'}
             </Button>
           </DialogFooter>
         </DialogContent>

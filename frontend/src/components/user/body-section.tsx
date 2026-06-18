@@ -97,10 +97,10 @@ function PeriodToggle({ value, onChange }: PeriodToggleProps) {
   return (
     <div className="flex gap-1">
       <button onClick={() => onChange(1)} className={getButtonClass(1)}>
-        Today
+        Hoje
       </button>
       <button onClick={() => onChange(7)} className={getButtonClass(7)}>
-        7 Days
+        7 Dias
       </button>
     </div>
   );
@@ -164,17 +164,17 @@ export function BodySection({ userId }: BodySectionProps) {
   const hrvLabel =
     averagedData?.avg_hrv_sdnn_ms !== null &&
     averagedData?.avg_hrv_sdnn_ms !== undefined
-      ? 'HRV SDNN (ms)'
+      ? 'VFC SDNN (ms)'
       : averagedData?.avg_hrv_rmssd_ms !== null &&
           averagedData?.avg_hrv_rmssd_ms !== undefined
-        ? 'HRV RMSSD (ms)'
-        : 'HRV (ms)';
+        ? 'VFC RMSSD (ms)'
+        : 'VFC (ms)';
 
   return (
     <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
       <div className="px-6 py-4 border-b border-border/60 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h3 className="text-sm font-medium text-foreground">Body Metrics</h3>
+          <h3 className="text-sm font-medium text-foreground">Métricas Corporais</h3>
           {bodySummary?.source?.provider && (
             <SourceBadge provider={bodySummary.source.provider} />
           )}
@@ -191,7 +191,7 @@ export function BodySection({ userId }: BodySectionProps) {
             <div>
               <div className="mb-4">
                 <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Body Composition
+                  Composição Corporal
                 </h4>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -200,14 +200,14 @@ export function BodySection({ userId }: BodySectionProps) {
                   iconColor="text-blue-400"
                   iconBgColor="bg-blue-500/10"
                   value={formatWeight(slowChangingData?.weight_kg ?? null)}
-                  label="Weight"
+                  label="Peso"
                 />
                 <MetricCard
                   icon={Ruler}
                   iconColor="text-cyan-400"
                   iconBgColor="bg-cyan-500/10"
                   value={formatHeight(slowChangingData?.height_cm ?? null)}
-                  label="Height"
+                  label="Altura"
                 />
                 <MetricCard
                   icon={Percent}
@@ -216,21 +216,21 @@ export function BodySection({ userId }: BodySectionProps) {
                   value={formatPercentDecimal(
                     slowChangingData?.body_fat_percent ?? null
                   )}
-                  label="Body Fat"
+                  label="Gordura Corporal"
                 />
                 <MetricCard
                   icon={Dumbbell}
                   iconColor="text-[hsl(var(--success-muted))]"
                   iconBgColor="bg-[hsl(var(--success-muted)/0.1)]"
                   value={formatWeight(slowChangingData?.muscle_mass_kg ?? null)}
-                  label="Muscle Mass"
+                  label="Massa Muscular"
                 />
                 <MetricCard
                   icon={Calculator}
                   iconColor="text-purple-400"
                   iconBgColor="bg-purple-500/10"
                   value={formatBmi(slowChangingData?.bmi ?? null)}
-                  label="BMI"
+                  label="IMC"
                   sublabel={bmiCategory.label || undefined}
                   sublabelColor={bmiCategory.color}
                 />
@@ -241,7 +241,7 @@ export function BodySection({ userId }: BodySectionProps) {
             <div>
               <div className="flex items-center justify-between mb-4">
                 <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Vitals ({formatAveragePeriod(averagePeriod)})
+                  Sinais Vitais ({formatAveragePeriod(averagePeriod)})
                 </h4>
                 <PeriodToggle
                   value={averagePeriod}
@@ -254,7 +254,7 @@ export function BodySection({ userId }: BodySectionProps) {
                   iconColor="text-rose-400"
                   iconBgColor="bg-rose-500/10"
                   value={formatHeartRate(averagedData?.resting_heart_rate_bpm)}
-                  label="Resting HR (bpm)"
+                  label="FC de Repouso (bpm)"
                 />
                 <MetricCard
                   icon={Activity}
@@ -270,7 +270,7 @@ export function BodySection({ userId }: BodySectionProps) {
             <div>
               <div className="flex items-center justify-between mb-4">
                 <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Recent Readings
+                  Leituras Recentes
                 </h4>
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -281,7 +281,7 @@ export function BodySection({ userId }: BodySectionProps) {
                   value={formatTemperature(
                     latestData?.body_temperature_celsius ?? null
                   )}
-                  label="Body Temp"
+                  label="Temp. Corporal"
                   sublabel={
                     latestData?.body_temperature_measured_at
                       ? formatLastUpdated(
@@ -295,7 +295,7 @@ export function BodySection({ userId }: BodySectionProps) {
                   iconColor="text-[hsl(var(--destructive-muted))]"
                   iconBgColor="bg-[hsl(var(--destructive-muted)/0.1)]"
                   value={formatBloodPressure(latestData?.blood_pressure)}
-                  label="Blood Pressure"
+                  label="Pressão Arterial"
                   sublabel={
                     latestData?.blood_pressure_measured_at
                       ? formatLastUpdated(latestData.blood_pressure_measured_at)

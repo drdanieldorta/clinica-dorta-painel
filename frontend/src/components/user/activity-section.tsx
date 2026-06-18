@@ -66,8 +66,8 @@ interface MetricDefinition {
 const METRICS: MetricDefinition[] = [
   {
     key: 'steps',
-    label: 'Total Steps',
-    shortLabel: 'Steps',
+    label: 'Total de Passos',
+    shortLabel: 'Passos',
     icon: Footprints,
     color: 'text-[hsl(var(--success-muted))]',
     bgColor: 'bg-[hsl(var(--success-muted)/0.1)]',
@@ -79,8 +79,8 @@ const METRICS: MetricDefinition[] = [
   },
   {
     key: 'calories',
-    label: 'Active Calories',
-    shortLabel: 'Calories',
+    label: 'Calorias Ativas',
+    shortLabel: 'Calorias',
     icon: Flame,
     color: 'text-orange-400',
     bgColor: 'bg-orange-500/10',
@@ -92,8 +92,8 @@ const METRICS: MetricDefinition[] = [
   },
   {
     key: 'activeTime',
-    label: 'Active Time',
-    shortLabel: 'Active',
+    label: 'Tempo Ativo',
+    shortLabel: 'Ativo',
     icon: Timer,
     color: 'text-sky-400',
     bgColor: 'bg-sky-500/10',
@@ -105,8 +105,8 @@ const METRICS: MetricDefinition[] = [
   },
   {
     key: 'heartRate',
-    label: 'Avg Heart Rate',
-    shortLabel: 'Heart Rate',
+    label: 'Frequência Cardíaca Média',
+    shortLabel: 'Frequência Cardíaca',
     icon: Heart,
     color: 'text-rose-400',
     bgColor: 'bg-rose-500/10',
@@ -118,8 +118,8 @@ const METRICS: MetricDefinition[] = [
   },
   {
     key: 'distance',
-    label: 'Total Distance',
-    shortLabel: 'Distance',
+    label: 'Distância Total',
+    shortLabel: 'Distância',
     icon: MoveHorizontal,
     color: 'text-purple-400',
     bgColor: 'bg-purple-500/10',
@@ -131,8 +131,8 @@ const METRICS: MetricDefinition[] = [
   },
   {
     key: 'floors',
-    label: 'Floors Climbed',
-    shortLabel: 'Floors',
+    label: 'Andares Subidos',
+    shortLabel: 'Andares',
     icon: TrendingUp,
     color: 'text-[hsl(var(--warning-muted))]',
     bgColor: 'bg-[hsl(var(--warning-muted)/0.1)]',
@@ -144,8 +144,8 @@ const METRICS: MetricDefinition[] = [
   },
   {
     key: 'sedentary',
-    label: 'Sedentary Time',
-    shortLabel: 'Sedentary',
+    label: 'Tempo Sedentário',
+    shortLabel: 'Sedentário',
     icon: Armchair,
     color: 'text-muted-foreground',
     bgColor: 'bg-muted/30',
@@ -219,7 +219,7 @@ function ActivityDayRow({ summary }: { summary: ActivitySummary }) {
               <p className="text-sm font-medium text-foreground">
                 {formatNumber(summary.steps)}
               </p>
-              <p className="text-xs text-muted-foreground">Steps</p>
+              <p className="text-xs text-muted-foreground">Passos</p>
             </div>
           </div>
 
@@ -230,7 +230,7 @@ function ActivityDayRow({ summary }: { summary: ActivitySummary }) {
               <p className="text-sm font-medium text-foreground">
                 {formatNumber(summary.active_calories_kcal)}
               </p>
-              <p className="text-xs text-muted-foreground">Calories</p>
+              <p className="text-xs text-muted-foreground">Calorias</p>
             </div>
           </div>
 
@@ -243,7 +243,7 @@ function ActivityDayRow({ summary }: { summary: ActivitySummary }) {
                   ? `${Math.round(summary.heart_rate.avg_bpm)} bpm`
                   : '-'}
               </p>
-              <p className="text-xs text-muted-foreground">Avg HR</p>
+              <p className="text-xs text-muted-foreground">FC Média</p>
             </div>
           </div>
 
@@ -254,7 +254,7 @@ function ActivityDayRow({ summary }: { summary: ActivitySummary }) {
               <p className="text-sm font-medium text-foreground">
                 {formatMinutes(summary.active_minutes)}
               </p>
-              <p className="text-xs text-muted-foreground">Active</p>
+              <p className="text-xs text-muted-foreground">Ativo</p>
             </div>
           </div>
         </div>
@@ -402,7 +402,7 @@ export function ActivitySection({
       {/* Summary Section */}
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
         <SectionHeader
-          title="Activity Summary"
+          title="Resumo de Atividade"
           dateRange={dateRange}
           onDateRangeChange={onDateRangeChange}
         />
@@ -412,7 +412,7 @@ export function ActivitySection({
             <ActivitySectionSkeleton />
           ) : !stats ? (
             <p className="text-sm text-muted-foreground text-center py-4">
-              No activity data in this period
+              Sem dados de atividade neste período
             </p>
           ) : (
             <div className="space-y-6">
@@ -438,7 +438,7 @@ export function ActivitySection({
                   iconColor="text-indigo-400"
                   iconBgColor="bg-indigo-500/10"
                   value={String(stats.daysTracked)}
-                  label="Days Tracked"
+                  label="Dias Monitorados"
                 />
               </div>
 
@@ -446,7 +446,7 @@ export function ActivitySection({
               {chartData.length > 1 && (
                 <div className="pt-4 border-t border-border/60">
                   <h4 className="text-sm font-medium text-foreground mb-4">
-                    Daily {currentMetric.shortLabel}
+                    {currentMetric.shortLabel} por Dia
                   </h4>
                   <ChartContainer
                     config={{
@@ -499,11 +499,11 @@ export function ActivitySection({
       {/* Activity Days Section */}
       <div className="rounded-2xl border border-border/60 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl overflow-hidden">
         <SectionHeader
-          title="Activity Days"
+          title="Dias de Atividade"
           rightContent={
             !daysLoading && hasData ? (
               <span className="text-xs text-muted-foreground">
-                Page {pagination.currentPage}
+                Página {pagination.currentPage}
               </span>
             ) : undefined
           }
@@ -539,7 +539,7 @@ export function ActivitySection({
             </div>
           ) : displayedDays.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-8">
-              No activity data available
+              Nenhum dado de atividade disponível
             </p>
           ) : (
             <div className="space-y-4">
